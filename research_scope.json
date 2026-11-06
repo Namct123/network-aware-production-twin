@@ -1,6 +1,6 @@
 {
   "id": "event_monitoring_focus_v1",
-  "date": "2026-11-06",
+  "date": "2026-11-07",
   "paper_title": "A Network-Aware Predictive Digital Twin Framework for Event-Based Production Monitoring",
   "research_question": "When can timestamped event predictions support a process-mismatch finding under incomplete observations, and how do predictor error and evidence rejection affect detection timeliness?",
   "generality": "Event-based monitoring interface and explicit applicability assumptions; only one conveyor-based MuJoCo case study is validated virtually.",
@@ -59,6 +59,10 @@
     "mujoco/test_eta_pulse_model.py",
     "mujoco/study_contact_startup.py",
     "mujoco/test_eta_contact_startup.py",
-    "mujoco/experiments/contact_startup_audit_20261106.json"
+    "mujoco/experiments/contact_startup_audit_20261106.json",
+    "mujoco/eta_startup.py",
+    "mujoco/study_eta_startup.py",
+    "mujoco/test_eta_startup.py",
+    "mujoco/experiments/startup_eta_20261107.json"
   ]
 }

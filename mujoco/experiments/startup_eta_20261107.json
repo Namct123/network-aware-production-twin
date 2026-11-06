@@ -1,0 +1,15 @@
+{
+  "kind": "startup_eta_study_v1",
+  "date": "2026-11-07",
+  "methods": ["pulse", "constant", "response"],
+  "tau_grid_s": [0.0, 0.025, 0.05, 0.1, 0.2, 0.4, 0.8],
+  "speed_range_m_s": [0.12, 0.23],
+  "splits": {
+    "train": {"speeds_m_s": [0.125, 0.165, 0.205], "gains": [0.87, 1.13], "start_y_m": [-0.258, -0.252]},
+    "calibration": {"speeds_m_s": [0.145, 0.185, 0.225], "gains": [0.95, 1.05], "start_y_m": [-0.257, -0.251]},
+    "test": {"speeds_m_s": [0.155, 0.195], "gains": [0.93, 1.07], "start_y_m": [-0.259, -0.253]},
+    "initial_high": {"speeds_m_s": [0.155, 0.195], "gains": [0.93, 1.07], "start_y_m": [-0.245]}
+  },
+  "network_cases": ["immediate", "delay80ms", "delay120ms", "gap", "target_unavailable"],
+  "scope": "Prospectively fixed deterministic new train/calibration/test condition grid on the unchanged single-product MuJoCo profile, not random factory observations. Effective first-order speed-response hypothesis uses observed command origin and complete pulse; constant correction and tau fit on training only, empirical max residual radii on separate calibration only. Seal model before calibration, seal envelopes before generating test. Initial-high stress reuses test speed/gain pairs but is not credited as independent transfer. Five source-clock scheduled delivery cases, queue drained without invented source evidence. Evaluator poses excluded from fitting/inference. No retuning after outcomes, physical calibration, fault-cause isolation, actuator authority or cross-machine claim. A smooth time-response hypothesis may fail to describe spatial bridge contact; failure must be retained."
+}
