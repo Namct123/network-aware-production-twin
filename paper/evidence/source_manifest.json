@@ -1,5 +1,5 @@
 {
-  "prepared_on": "2026-11-06",
+  "prepared_on": "2026-11-16",
   "scope": "event_monitoring_focus_v1",
   "status": "working_draft_human_verification_pending",
   "physical_evidence": null,
@@ -179,7 +179,7 @@
       },
       {
         "path": "research_scope.json",
-        "sha256": "951e951cb44b0a361c889aa02c57bc837dc49905c6d68e473c4139af3ba6d199"
+        "sha256": "4905ad37ff543dac122ab3d203e8b136e46fa227d71de6ad0ecc71c8794d6a66"
       }
     ],
     "E016": [
@@ -198,6 +198,38 @@
       {
         "path": "mujoco/experiments/contact_startup_audit_20261106.json",
         "sha256": "7c7a0b91fa10e06ea634920cb1465333acdf5a33a1e3aa8d721839196e4938bd"
+      }
+    ],
+    "E017": [
+      {
+        "path": "docker/evidence/candidate-20261107-startup-eta.json",
+        "sha256": "55e76f81769caecee7ed5cba7c4229f40542143c550e15e96dc8c4e5790f7bea"
+      },
+      {
+        "path": "mujoco/eta_startup.py",
+        "sha256": "d6d0e81674b36d724dbe9ef78de37d6a30343fdadcb1caea3b75a6e834542fec"
+      },
+      {
+        "path": "mujoco/experiments/startup_eta_20261107.json",
+        "sha256": "6ba8643201c24ae4bb17e232da22678ba2cea07890038e88c497f2162ecacc3a"
+      }
+    ],
+    "E018": [
+      {
+        "path": "docker/evidence/candidate-20261116-a1-endpoint.json",
+        "sha256": "21be1ffde71e6b73fbcbb112015ef9529942a91f9565fef60063f2c7a5070636"
+      },
+      {
+        "path": "mujoco/cylinder_endpoint.py",
+        "sha256": "4cd810335e10315b69e72579a58d4a914d7cb019e3adb820081214015272d940"
+      },
+      {
+        "path": "mujoco/study_cylinder_endpoint.py",
+        "sha256": "d58e90e78eade3b35ae2f45da8a871222f61b66c6fbd14cd0a8727bb37bb0d0b"
+      },
+      {
+        "path": "mujoco/experiments/a1_endpoint_20261116.json",
+        "sha256": "2250902b96bf1d65531ff96d5e6f1630ed4bfb2648a9cfbaa0f202c7bc658c4b"
       }
     ]
   }

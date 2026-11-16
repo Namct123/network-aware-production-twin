@@ -705,3 +705,18 @@ immutable image ID, preserved source manifest, and the tests actually run.
 - Logs output/contact_startup_validation_20261106_v2_final; data
   output/docker/contact_startup_20261106_final_v2. Earlier candidate retained;
   no promotion/registry push; last accepted ID unchanged.
+
+
+## 2026-11-16 — Research candidates: startup ETA and A1 endpoint
+
+- Startup ETA trial recorded 2026-11-07: `production-twin-dt:candidate-20261107-startup-eta`,
+  ID `sha256:64e45469cabf9c852111aa4e632d6a0856a9766b9a9d59d41bc2b767b23a7f4c`.
+  181 WSL and 26 focused Docker checks. Its smaller point error did not
+  improve warning timeliness. Receipt: docker/evidence/candidate-20261107-startup-eta.json.
+- A1 candidate `production-twin-dt:candidate-20261116-a1-endpoint`, ID `sha256:184a32213d3c2b5eeb37d2f2c956a7f0932dc3d83705f4df254a92ea5eb01515`.
+  183 WSL, 28 Docker, 3 delivery checks. WSL and Docker reproduced the same
+  18 recordings/120 replay results; 54 input hashes verified. Prior runtime
+  files unchanged except allowlist; raw data in output/docker/a1_endpoint_20261116_final.
+- Receipt docker/evidence/candidate-20261116-a1-endpoint.json contains source
+  hashes and held-out outcomes. Both candidates pending user acceptance; last
+  accepted image `sha256:0115d22bc509e55536ae4f2facc3e9812ce5540f0a4b5daa6099761d7424f3d8` unchanged. No registry push.

@@ -210,3 +210,9 @@ profile, model and envelope unchanged. Pose/orientation/forces evaluator-only.
 Pulse MAE95.6/95.6/32.2/28.9ms; old constant envelope covers4/5/0/0 of6. This
 shows simulator-contact sensitivity; not improved fault-detection, fresh
 validation, measured hardware dynamics or proposed hardware replacement.
+
+E017: original frozen prospective startup response study (42dcde2). Smaller
+normal MAE, wider empirical radius and no paired warning-time advantage.
+E018: actual shared-kernel reuse on another operation of the same virtual cell.
+A1 rate-dependent comparison uses a virtual known rate and a matched empirical
+fixed window. Logs preserve abstentions; no physical or cross-machine claim.

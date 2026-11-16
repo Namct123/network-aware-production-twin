@@ -1,0 +1,45 @@
+{
+  "kind": "first_order_eta_v1",
+  "tau_s": 0.1,
+  "bias_s": -0.11111111111112369,
+  "length_m": 0.06,
+  "remaining_distance_m": 0.2,
+  "context": {
+    "product_length_m": 0.06,
+    "sensor_gap_m": 0.26,
+    "sample_period_s": 0.02
+  },
+  "selection": [
+    {
+      "tau_s": 0.0,
+      "training_mae_ms": 111.11111111112378
+    },
+    {
+      "tau_s": 0.025,
+      "training_mae_ms": 110.52938373179968
+    },
+    {
+      "tau_s": 0.05,
+      "training_mae_ms": 99.21926770788552
+    },
+    {
+      "tau_s": 0.1,
+      "training_mae_ms": 43.58123837087998
+    },
+    {
+      "tau_s": 0.2,
+      "training_mae_ms": 157.9761840883052
+    },
+    {
+      "tau_s": 0.4,
+      "training_mae_ms": 394.6480751371944
+    },
+    {
+      "tau_s": 0.8,
+      "training_mae_ms": 554.1648796632918
+    }
+  ],
+  "training_rows": 12,
+  "interpretation": "effective first-order hypothesis selected on normal training edges; not a measured motor time constant",
+  "authority": "advisory_only"
+}

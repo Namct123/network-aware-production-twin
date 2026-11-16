@@ -11,13 +11,13 @@ engine đang hoạt động và Python3 để tạo gói build. Máy hiện tạ
 Ubuntu-24.04, dự án đầy đủ ở /mnt/d/Projects/network-aware-production-twin.
 
 ```bash
-python3 docker/build_image.py --scope monitoring --tag candidate-20261106-contact-startup-v2
+python3 docker/build_image.py --scope monitoring --tag candidate-20261116-a1-endpoint
 ```
 
 ## Kiểm tra mô đun và tạo lại bản ghi
 
 ```bash
-IMG=production-twin-dt:candidate-20261106-contact-startup-v2
+IMG=production-twin-dt:candidate-20261116-a1-endpoint
 docker run --rm --network none --read-only "$IMG"
 mkdir -p output/docker
 # Cho user10001 trong container ghi được; chỉ cấp quyền cho thư mục đầu ra này.
@@ -62,3 +62,7 @@ Hậu kiểm mô hình: audit_pulse_model.py --source /app/output/clock_review -
 /app/output/clock_review --output /app/output/contact_review`. Giữ volume như
 trên. Tạo48 bản ghi trên12 điều kiện đã xem; không tự chỉnh mô hình hoặc ngưỡng.
 Đọc `docs/kiem_tra_tiep_xuc_khoi_dong_20261106.md` trước khi diễn giải kết quả.
+
+Hai nghiên cứu mới: chạy `mujoco/study_eta_startup.py --output /app/output/startup_review`
+hoặc `mujoco/study_cylinder_endpoint.py --output /app/output/a1_review` với cùng
+image và volume đầu ra. Tham khảo báo cáo băng tải và A1 được liên kết từ README.

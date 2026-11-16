@@ -67,6 +67,22 @@ def prepare():
     assert [v['resolved'] for v in contact['study']['groups'].values()]==[6,6,6,6]
     assert [v['sampling_only_covered'] for v in contact['study']['groups'].values()]==[2,2,6,6]
     assert [v['frozen_constant_covered'] for v in contact['study']['groups'].values()]==[4,5,0,0]
+    startup_path=ROOT/'docker/evidence/candidate-20261107-startup-eta.json'
+    startup=json.loads(startup_path.read_text(encoding='utf-8'))
+    st=startup['study']
+    assert (st['recordings'],st['replays'])==(52,420)
+    assert startup['paired_immediate_comparison']=={'earlier':0,'equal':2,'later':14}
+    lines=[bs+'begin{table}[t]',bs+'caption{Response-model comparison on eight normal virtual test segments. Radius is the maximum absolute residual on a separate calibration set.}',bs+'centering'+bs+'small',bs+'begin{tabular}{lrrr}',bs+'toprule','Method & MAE (ms) & Radius (ms) & Covered'+bs*2,bs+'midrule']
+    for n,label in [('pulse','Pulse'),('constant','Constant correction'),('response','First-order response')]:
+        m=st['metrics'][n]
+        lines.append(f"{label} & {m['mae_ms']:.1f} & {m['radius_ms']:.1f} & {m['covered']}/{m['n']}"+bs*2)
+    lines += [bs+'bottomrule',bs+'end{tabular}',bs+'end{table}']
+    (output/'startup_eta_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8')
+    a1_path=ROOT/'docker/evidence/candidate-20261116-a1-endpoint.json'
+    a1=json.loads(a1_path.read_text(encoding='utf-8'))
+    assert (a1['study']['recordings'],a1['study']['replays'])==(18,120)
+    deltas=a1['scaled_earlier_ms_by_fault_segment']
+    assert sorted(deltas.values())==[60,60,60,60,240,240,260,260]
     abstract=(HERE/'title_abstract.tex').read_text(encoding='utf-8');body=(HERE/'body.tex').read_text(encoding='utf-8')
     words=re.search(re.escape(bs+'begin{abstract}')+'(.*?)'+re.escape(bs+'keywords'),abstract,re.S)[1].split()
     assert 150<=len(words)<=250,len(words)
@@ -90,8 +106,10 @@ def prepare():
              'E013':[focus_path,ROOT/'mujoco/event_window.py',ROOT/'mujoco/eta_monitor.py',ROOT/'mujoco/test_eta_event_window.py'],
              'E014':[clock_path,initial_audit,ROOT/'mujoco/study_network_clock.py',ROOT/'mujoco/experiments/network_clock_ablation_20261106.json'],
              'E015':[pulse_audit_path,ROOT/'mujoco/audit_pulse_model.py',ROOT/'mujoco/test_eta_pulse_model.py',ROOT/'mujoco/eta_ml.py',ROOT/'research_scope.json'],
-             'E016':[ROOT/'docker/evidence/candidate-20261106-contact-startup-v2.json',ROOT/'mujoco/study_contact_startup.py',ROOT/'mujoco/test_eta_contact_startup.py',ROOT/'mujoco/experiments/contact_startup_audit_20261106.json']}
-    manifest={'prepared_on':'2026-11-06','scope':'event_monitoring_focus_v1','status':'working_draft_human_verification_pending','physical_evidence':None,'author_approval':False,'historical_draft_commit':'7bbde4a',
+             'E016':[ROOT/'docker/evidence/candidate-20261106-contact-startup-v2.json',ROOT/'mujoco/study_contact_startup.py',ROOT/'mujoco/test_eta_contact_startup.py',ROOT/'mujoco/experiments/contact_startup_audit_20261106.json'],
+             'E017':[startup_path,ROOT/'mujoco/eta_startup.py',ROOT/'mujoco/experiments/startup_eta_20261107.json'],
+             'E018':[a1_path,ROOT/'mujoco/cylinder_endpoint.py',ROOT/'mujoco/study_cylinder_endpoint.py',ROOT/'mujoco/experiments/a1_endpoint_20261116.json']}
+    manifest={'prepared_on':'2026-11-16','scope':'event_monitoring_focus_v1','status':'working_draft_human_verification_pending','physical_evidence':None,'author_approval':False,'historical_draft_commit':'7bbde4a',
               'literature_sources':literature,'literature_records':[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in literature_files],
               'sources':{key:[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths] for key,paths in sources.items()}}
     (HERE/'evidence/source_manifest.json').write_text(json.dumps(manifest,indent=2)+chr(10),encoding='utf-8')
@@ -102,11 +120,11 @@ def prepare():
         for index,marker in enumerate(markers):
             block=content[marker.end():markers[index+1].start() if index+1<len(markers) else len(content)]
             claims.append({'claim_id':marker[1],'file':name,'evidence_ids':marker[2],'block_sha256':hashlib.sha256(' '.join(block.split()).encode()).hexdigest(),'human_verification':'pending'})
-    assert len(claims)==19
+    assert len(claims)==21
     with (HERE/'evidence/claims.csv').open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=list(claims[0]));w.writeheader();w.writerows(claims)
     audit={'scope':'event_monitoring_focus_v1','abstract_words':len(words),'reference_count':len(refs),'citations':sorted(keys),'claims':len(claims),'physical_result_values':0,'authors_unfilled':True,
-           'ml_segments':61,'monitoring_recordings':31,'monitoring_replays':465,'distinct_physical_case_studies':0,'distinct_virtual_case_studies':1,'cross_machine_validation':False,
+           'ml_segments':61,'monitoring_recordings':31,'monitoring_replays':465,'distinct_physical_case_studies':0,'distinct_virtual_case_studies':1,'operations_in_virtual_cell':2,'a1_endpoint_recordings':18,'a1_endpoint_replays':120,'cross_machine_validation':False,
            'kernel_contract_tests_are_not_device_experiments':True,'runtime_source_allowlist_files':len(json.loads((ROOT/'research_scope.json').read_text())['runtime_files']),'network_ablation_recordings':36,'network_ablation_replays':720,'fresh_normal_finding_budget_met':False,'posthoc_sampling_audit':True,'posthoc_contact_recordings':48,'posthoc_contact_independent_validation':False,'sampling_bound_physical_guarantee':False,'human_verification':'pending','submission_ready':False}
     (HERE/'evidence/audit.json').write_text(json.dumps(audit,indent=2)+chr(10),encoding='utf-8')
     print(json.dumps(audit),flush=True);return audit

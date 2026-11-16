@@ -1,0 +1,31 @@
+{
+  "kind": "first_order_eta_envelope_v1",
+  "context": {
+    "product_length_m": 0.06,
+    "sensor_gap_m": 0.26,
+    "sample_period_s": 0.02
+  },
+  "speed_range_m_s": [
+    0.12,
+    0.23
+  ],
+  "radii_s": {
+    "pulse": 0.16666666666666674,
+    "constant": 0.08444444444445676,
+    "response": 0.10044195307313042
+  },
+  "calibration_rows": 12,
+  "confirm_samples": 2,
+  "model_fingerprint": "d152b8cfa6e4f848e0019ded072ee1fb3b3e8bc378a9b96668cf94b39d8f500b",
+  "pulse_settings": {
+    "gain_bounds": [
+      0.8,
+      1.2
+    ],
+    "drift_m_s": 0.005,
+    "confirm_samples": 2
+  },
+  "length_guard_m": 0.004,
+  "scope": "Calibration maximum residuals, not probability guarantees. Single forward constant issued command from observed command origin, shared clock, unchanged geometry and sample period.",
+  "model_sha256": "881871bc6fc8c29e3fd44f6891fdc71ecb32b53ed485d6f7c153ea281c20e88e"
+}

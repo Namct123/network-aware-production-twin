@@ -1057,3 +1057,21 @@ tiếp tục một phôi đang dang dở được ghi riêng, không gọi là �
   checkout Windows/Linux. Không đổi điều kiện hay số liệu. Giữ log lần kiểm
   tra tệp tạm không đạt trong container chỉ đọc; bỏ phụ thuộc ghi tệp khỏi
   kiểm tra đó, rồi chạy lại toàn bộ176/21/3 kiểm tra thành công.
+
+
+### 089 — Dự báo băng tải có đáp ứng khởi động (thử ngày 07/11)
+
+- Thêm ETA một tham số; 12 đoạn học, 12 đoạn hiệu chỉnh, 8 điều kiện đánh giá,
+  4 ca thiếu đầu xung. Khóa protocol Git 42dcde2; 52 bản ghi, 420 lượt phát lại.
+- MAE 26,2 ms so với 31,4 ms của bù hằng, nhưng báo muộn 14/16 đoạn lỗi.
+  Không chọn thay đối chứng. 181 kiểm tra WSL, 26 Docker; bản candidate.
+
+### 090 — Thử bộ nối công tắc hành trình A1 (16/11)
+
+- 6 đoạn hiệu chỉnh và 12 đoạn đánh giá; 120 lượt phát lại. Giữ nguyên lõi
+  EventWindow và profile. Phép thử A1 độc lập trong cùng bệ thử ảo.
+- Không trễ và trễ 80 ms: mỗi cách báo 8/8 bất thường, 0/4 báo nhầm. Cửa sổ
+  theo tốc độ đặt báo sớm 60–260 ms so với cửa sổ cố định cùng hiệu chỉnh.
+  Khi mất lịch sử, quá tuổi hoặc chất lượng không sẵn có, hủy kết luận.
+- 183 kiểm tra lõi, 28 Docker và 3 ranh giới đóng gói đạt. Bài báo bổ sung
+  bằng chứng E017/E018; không điền kết quả vật lý. Giữ bản Docker đã nghiệm thu.

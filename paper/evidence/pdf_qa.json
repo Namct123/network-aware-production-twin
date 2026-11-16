@@ -1,13 +1,14 @@
 {
-  "pages": 11,
+  "pages": 13,
   "page_size": "A4",
+  "compiler": "pdfLaTeX 2022 in temporary container, two passes",
   "unresolved_references": false,
   "overfull_boxes": false,
   "physical_sections_unfilled": true,
   "human_review": "pending",
-  "assistant_visual_review": "All11 final pages rendered and contact sheet inspected; changed contact/startup evidence subsection on page9 individually inspected. Authors and physical sections intentionally unfilled.",
+  "assistant_visual_review": "Rendered and inspected all 13 page thumbnails; pages 9–11 inspected at reading size. Original LNCS template retained.",
   "reference_count": 14,
-  "abstract_words": 221,
+  "abstract_words": 248,
   "scope": "event_monitoring_focus_v1",
-  "pdf_sha256": "5e505ee413c7227dd9755db65f73490a0f6fc74ef93a03cb6d27cedfa4f18d85"
+  "pdf_sha256": "868bedc1e0a49c97f4798e3e2f1eae0bc990dd03238abf65902681f8a6c5830b"
 }

@@ -1,9 +1,9 @@
 {
   "id": "event_monitoring_focus_v1",
-  "date": "2026-11-07",
+  "date": "2026-11-16",
   "paper_title": "A Network-Aware Predictive Digital Twin Framework for Event-Based Production Monitoring",
   "research_question": "When can timestamped event predictions support a process-mismatch finding under incomplete observations, and how do predictor error and evidence rejection affect detection timeliness?",
-  "generality": "Event-based monitoring interface and explicit applicability assumptions; only one conveyor-based MuJoCo case study is validated virtually.",
+  "generality": "Shared event comparison verified on conveyor transport and an A1 cylinder endpoint inside one virtual MuJoCo cell; no transfer across machines or physical validation.",
   "primary_reference": "pulse plus train-mean correction; learned Ridge retained as an ablation, not assumed superior",
   "active": [
     "causal event windows",
@@ -63,6 +63,12 @@
     "mujoco/eta_startup.py",
     "mujoco/study_eta_startup.py",
     "mujoco/test_eta_startup.py",
-    "mujoco/experiments/startup_eta_20261107.json"
+    "mujoco/experiments/startup_eta_20261107.json",
+    "mujoco/models/eta_startup_v1.json",
+    "mujoco/models/eta_startup_envelope_v1.json",
+    "mujoco/cylinder_endpoint.py",
+    "mujoco/study_cylinder_endpoint.py",
+    "mujoco/test_eta_cylinder_endpoint.py",
+    "mujoco/experiments/a1_endpoint_20261116.json"
   ]
 }

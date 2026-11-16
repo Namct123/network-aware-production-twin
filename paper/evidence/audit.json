@@ -1,6 +1,6 @@
 {
   "scope": "event_monitoring_focus_v1",
-  "abstract_words": 221,
+  "abstract_words": 248,
   "reference_count": 14,
   "citations": [
     "Ademujimi2022",
@@ -18,7 +18,7 @@
     "Uhlemann2017",
     "Yates2021"
   ],
-  "claims": 19,
+  "claims": 21,
   "physical_result_values": 0,
   "authors_unfilled": true,
   "ml_segments": 61,
@@ -26,9 +26,12 @@
   "monitoring_replays": 465,
   "distinct_physical_case_studies": 0,
   "distinct_virtual_case_studies": 1,
+  "operations_in_virtual_cell": 2,
+  "a1_endpoint_recordings": 18,
+  "a1_endpoint_replays": 120,
   "cross_machine_validation": false,
   "kernel_contract_tests_are_not_device_experiments": true,
-  "runtime_source_allowlist_files": 40,
+  "runtime_source_allowlist_files": 50,
   "network_ablation_recordings": 36,
   "network_ablation_replays": 720,
   "fresh_normal_finding_budget_met": false,
