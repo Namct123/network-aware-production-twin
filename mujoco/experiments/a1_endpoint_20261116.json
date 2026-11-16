@@ -1,0 +1,10 @@
+{
+  "kind": "a1_endpoint_study_v1",
+  "date": "2026-11-16",
+  "calibration_rates": [0.10, 0.14, 0.18],
+  "test_rates": [0.12, 0.16],
+  "command_ticks": [4, 9],
+  "fault_scales": {"none": 1.0, "slow_motion": 0.6, "missing_endpoint": 1.0},
+  "delivery": ["immediate", "delay80", "delay120", "gap", "quality"],
+  "scope": "One isolated A1 extension in the existing MuJoCo cell, no load interaction claim. Six normal calibration and twelve test recordings. Vary issued simulator rate and start time; slow-motion hidden scale never supplied to predictor. Simulated 20 ms shared clock only. Compare travel/rate plus empirical residual extrema against a rate-independent envelope calibrated on the same trials. Both use identical alert/evidence gates, no retuning. Logged actuator pose is evaluator-only. Missing endpoint is an observation suppression, not an attack. No deployment, safety or cross-machine validation."
+}
