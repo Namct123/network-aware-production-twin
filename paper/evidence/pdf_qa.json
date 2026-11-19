@@ -1,14 +1,29 @@
 {
-  "pages": 13,
+  "pages": 15,
+  "pdf_sha256": "b5097af02c9eaa835ee70509675ebfadc3b7c9f35e55b2371efb2c8a9a695554",
   "page_size": "A4",
-  "compiler": "pdfLaTeX 2022 in temporary container, two passes",
+  "compiler": "pdfLaTeX 2022, two passes",
   "unresolved_references": false,
   "overfull_boxes": false,
-  "physical_sections_unfilled": true,
+  "physical_validation_results": false,
+  "physical_placeholder_removed": true,
   "human_review": "pending",
-  "assistant_visual_review": "Rendered and inspected all 13 page thumbnails; pages 9–11 inspected at reading size. Original LNCS template retained.",
-  "reference_count": 14,
-  "abstract_words": 248,
+  "assistant_visual_review": "Rendered all pages of the English and Vietnamese manuscripts and excerpts; inspected the figure layouts.",
+  "reference_count": 15,
+  "abstract_words": 250,
   "scope": "event_monitoring_focus_v1",
-  "pdf_sha256": "868bedc1e0a49c97f4798e3e2f1eae0bc990dd03238abf65902681f8a6c5830b"
+  "other_versions": {
+    "main_vi": {
+      "pages": 16,
+      "pdf_sha256": "489cdd187f07002d03c26d17d8252b0fd62eb8bc15d565ad11e6ac606d3903b4"
+    },
+    "english": {
+      "pages": 3,
+      "pdf_sha256": "69cc0f05cbac580bb44c4c47b200b5f6ab367a051956556c0d692a6acb58df78"
+    },
+    "vietnamese": {
+      "pages": 3,
+      "pdf_sha256": "8dbfa34a3e9b009c710810836c7cf60b2b6fd40dd9813df0d6cb15ea6447966c"
+    }
+  }
 }

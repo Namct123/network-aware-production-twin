@@ -1,7 +1,7 @@
 {
   "scope": "event_monitoring_focus_v1",
-  "abstract_words": 248,
-  "reference_count": 14,
+  "abstract_words": 250,
+  "reference_count": 15,
   "citations": [
     "Ademujimi2022",
     "Cimino2019",
@@ -12,13 +12,14 @@
     "Kritzinger2018",
     "Lu2024",
     "Negri2017",
+    "RFC7679",
     "Rasheed2020",
     "Shao2023",
     "Todorov2012",
     "Uhlemann2017",
     "Yates2021"
   ],
-  "claims": 21,
+  "claims": 22,
   "physical_result_values": 0,
   "authors_unfilled": true,
   "ml_segments": 61,
@@ -34,6 +35,7 @@
   "runtime_source_allowlist_files": 50,
   "network_ablation_recordings": 36,
   "network_ablation_replays": 720,
+  "jitter_replays": 432,
   "fresh_normal_finding_budget_met": false,
   "posthoc_sampling_audit": true,
   "posthoc_contact_recordings": 48,

@@ -1,0 +1,24 @@
+% Shared figures for the English and Vietnamese manuscripts.
+\providecommand{\PaperLang}[2]{#1}
+\newcommand{\MonitorBox}[2]{\fbox{\parbox[c][10mm][c]{#1}{\centering\footnotesize #2}}}
+
+\begin{figure}[tb]
+\centering
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}c@{\quad}c@{}}
+\MonitorBox{45mm}{\PaperLang{MuJoCo testbed / PLC interface}{Bệ thử MuJoCo / giao diện PLC}} &
+\MonitorBox{45mm}{\PaperLang{Causal inputs and issued commands}{Dữ liệu có trước và lệnh đã phát}}\\[1pt]
+$\downarrow$ & $\downarrow$\\[1pt]
+\MonitorBox{45mm}{\PaperLang{Received observation}{Quan sát nhận được}\\$o_k=(s_k,r_k,n_k,y_k,q_k)$} &
+\MonitorBox{45mm}{\PaperLang{Process-specific adapter}{Bộ nối riêng theo công đoạn}}\\[1pt]
+$\downarrow$ & $\downarrow$\\[1pt]
+\MonitorBox{45mm}{\PaperLang{Eligibility checks}{Kiểm tra điều kiện sử dụng} $G_k$} &
+\MonitorBox{45mm}{\PaperLang{Predicted event window}{Khoảng dự báo sự kiện} $I_m$}\\[1pt]
+$\searrow$ & $\swarrow$\\[1pt]
+\multicolumn{2}{c}{\MonitorBox{77mm}{\PaperLang{Reusable binary-event comparison}{Lõi đối chiếu sự kiện nhị phân dùng chung}}}\\[1pt]
+\multicolumn{2}{c}{$\downarrow$}\\[1pt]
+\multicolumn{2}{c}{\MonitorBox{98mm}{\PaperLang{Early, late, missing, consistent, or insufficient evidence}{Sớm, muộn, thiếu tiến độ, phù hợp hoặc thiếu bằng chứng}}}
+\end{tabular}
+\caption{\PaperLang{Monitoring architecture. Only MuJoCo supplies observations in the evaluation. The PLC interface denotes a proposed deployment boundary.}{Kiến trúc giám sát. Các phép thử chỉ dùng dữ liệu MuJoCo. Giao diện PLC biểu thị điểm kết nối dự kiến khi triển khai.}}
+\label{fig:monitor-architecture}
+\end{figure}

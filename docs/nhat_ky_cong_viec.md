@@ -1075,3 +1075,13 @@ tiếp tục một phôi đang dang dở được ghi riêng, không gọi là �
   Khi mất lịch sử, quá tuổi hoặc chất lượng không sẵn có, hủy kết luận.
 - 183 kiểm tra lõi, 28 Docker và 3 ranh giới đóng gói đạt. Bài báo bổ sung
   bằng chứng E017/E018; không điền kết quả vật lý. Giữ bản Docker đã nghiệm thu.
+
+### 091 — Sửa bản thảo, thử độ trễ biến thiên và cập nhật tổng quan công khai
+
+- Xuất PDF LNCS song ngữ, đồng bộ abstract và introduction. Thêm hình kiến
+  trúc, mốc thời gian và đối chiếu sai số dự báo với bán kính cửa sổ.
+- Chạy 432 lượt phát lại từ 36 bản ghi. Khi bật ngưỡng tuổi 100 ms, không lượt
+  nào có dự báo dùng được trong các lịch giao gói đã thử. Kết quả tái lập từng
+  byte khi chạy lại với cùng hạt giống. Đây là thí nghiệm tổng hợp.
+- README nêu kết quả, giới hạn và đường dẫn tới hai PDF. Thêm ghi chú phân biệt
+  mục tiêu dài hạn tự tái cấu hình PLC với phạm vi giám sát hiện tại.

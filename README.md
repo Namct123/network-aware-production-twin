@@ -1,57 +1,53 @@
-# Network-aware predictive monitoring for production systems
+# Digital Twin dự báo cho giám sát sản xuất
 
-**Phạm vi hiện tại: phương pháp giám sát sự kiện có xét chất lượng và độ mới
-của dữ liệu.** Dây chuyền MuJoCo là một bệ kiểm thử của phương pháp; kết quả
-chưa chứng minh khả năng áp dụng đã được kiểm chứng trên các máy khác.
+Dự án dùng bản sao số để dự báo **khi nào một công đoạn phải hoàn tất**.
+Bộ giám sát từ xa đối chiếu dự báo với tín hiệu nhận được và kiểm tra tuổi,
+chất lượng, lịch sử của tín hiệu trước khi kết luận. PLC có thể tự điều khiển
+và báo quá thời gian tại chỗ. Phần đã làm tập trung vào **giám sát theo sự kiện
+trên mô phỏng**, trong khi tự tái cấu hình PLC là mục tiêu dài hạn.
 
-## Đọc và chạy
+## Đã làm được gì?
 
-1. [Bản bàn giao ngắn để tiếp tục/chat gọn](docs/TOM_TAT_DU_AN.md).
-2. [Phạm vi, lý do lựa chọn và lộ trình](docs/pham_vi_bai_bao_20261106.md).
-3. [Chạy gói Docker nghiên cứu đã thu gọn](docs/chay_goi_giam_sat.md).
-4. [Bài báo hiện hành](paper/README.md), [PDF](reports/dt_cppps_manuscript_virtual.pdf).
-5. [Nhật ký từng hạng mục](docs/nhat_ky_cong_viec.md).
+- Dựng bệ thử MuJoCo có băng tải, cảm biến và cơ cấu gắp, đẩy. Tách thông số
+  mô hình ra cấu hình để cập nhật khi có số đo. Bài báo kiểm tra riêng
+  hai công đoạn là vận chuyển qua cảm biến quang và duỗi xi lanh A1.
+- Viết một lõi dùng chung để phân biệt **tiến độ lệch dự báo** với **thiếu
+  bằng chứng để đánh giá**. So sánh dự báo theo công thức, bù hằng số và
+  học phần dư bằng Ridge.
+- Lưu mã thí nghiệm, kết quả phát lại, quy trình tái lập và bản thảo song ngữ
+  theo mẫu Springer LNCS.
 
-[Vai trò DT, PLC, sản xuất và mạng](docs/vai_tro_dt_plc_tu_dong_hoa_mang.md) ·
-[Rà mô hình và nguyên nhân báo nhầm](docs/kiem_tra_mo_hinh_xung_20261106.md) ·
-[Đối chiếu tiếp xúc và khởi động](docs/kiem_tra_tiep_xuc_khoi_dong_20261106.md).
+## Kết quả trên mô phỏng
 
-[Dự báo đáp ứng băng tải](docs/loi_du_bao_khoi_dong_20261107.md) · [Thử bộ nối xi lanh A1](docs/du_bao_xi_lanh_a1_20261116.md).
+| Phép thử | Kết quả |
+| --- | --- |
+| Băng tải, dữ liệu trễ 80 ms | Dùng thời điểm lấy mẫu giảm báo nhầm từ **5 xuống 2** trên cùng **6 ca bình thường đủ dữ liệu**. Sáu ca khác thiếu xung đầy đủ. Hai báo nhầm vẫn xảy ra khi truyền tức thời. |
+| Dự báo bằng Ridge | Sai số trung bình giảm từ **18,1 xuống 15,4 ms** trên 9 ca bình thường. So với bù hằng số, Ridge cảnh báo muộn **20–40 ms trong 16/18 ca lỗi**, hòa ở 2 ca, và dự báo kém hơn khi điều kiện thay đổi. |
+| Xi lanh A1 | Thời hạn theo tốc độ đặt báo sớm **60–260 ms** so với thời hạn cố định trong 8 ca lỗi ảo khi nhận tức thời. Cả hai cách không báo nhầm trong 4 ca bình thường. |
+| Độ trễ biến thiên và đảo thứ tự | **432 lượt phát lại từ 36 bản ghi**. Với ngưỡng tuổi 100 ms, không lượt nào có dự báo dùng được trong các lịch giao gói đã thử. Khi gói đến đảo thứ tự, tắt ngưỡng tuổi vẫn không khôi phục được dự báo. |
 
-## Phần triển khai chính
+## Những giới hạn hiện tại
 
-- `mujoco/event_window.py`: lõi so sự kiện với miền dự đoán, không biết thiết bị.
-- `mujoco/eta_monitor.py`: bộ nối cảm biến quang, kiểm tra dữ liệu, dự phòng.
-- `mujoco/eta_ml.py`: ML tùy chọn để so với công thức xung và bù sai lệch đơn giản.
-- `research_scope.json`: 50 tệp nguồn trong runtime Docker tập trung.
-- `mujoco/study_eta_monitor.py`: phép so trên bệ thử MuJoCo, giữ dữ liệu chấm ngoài lõi.
+- Mất tín hiệu cảm biến và băng tải đứng có thể tạo bản ghi giống nhau.
+  Cần thêm tín hiệu độc lập để xác định nguyên nhân. Khi dữ liệu quá cũ hoặc
+  mất lịch sử, bộ giám sát có thể phải từ chối kết luận.
+- Các lượt phát lại dùng lại cùng bản ghi và lịch truyền tổng hợp. Kết quả
+  chưa cho biết tỷ lệ báo nhầm ngoài hiện trường. Lợi ích ở xi lanh A1 phụ
+  thuộc vào tốc độ đặt có sẵn trong bệ thử ảo.
+- Chưa đo trên dây chuyền thật, chưa so trực tiếp với PLC triển khai logic
+  tương đương và chưa chứng minh tự phục hồi hay tự tái cấu hình PLC.
+  CAD V5 và mô hình MuJoCo chức năng còn khác hình học.
 
-Lõi phân biệt tiến độ không khớp với dữ liệu chưa đủ để kết luận. Mất lịch sử
-không được tự xem là một cảm biến hỏng hoặc một tín hiệu khỏe mạnh.
+## Tài liệu và mã nguồn
 
-## Bằng chứng và giới hạn
-
-ML dự báo thời điểm tốt hơn rất ít trên chín ca nhưng không báo lỗi sớm hơn bù
-hằng số. 465 lượt phát lại chỉ từ 31 bản ghi; chín cặp mất cảm biến/băng đứng có
-cùng quan sát. Chưa có kiểm chứng vật lý, phân loại nguyên nhân lỗi, tự phục hồi
-hoặc ghi lệnh PLC từ mô đun mới. Bài báo giữ nguyên các kết quả bất lợi.
-
-Gói tập trung tái lập 61 đoạn học và 465 quyết định cũ. Bộ thử mới có 36 bản ghi/
-720 lượt so đồng hồ/tuổi; ngưỡng cũ báo nhầm 2 trong 6 ca bình thường đủ đầu vào.
-Xem [kết quả và giới hạn](docs/doi_chung_thoi_gian_20261106.md). 28 kiểm tra ETA
-trong Docker và 183 kiểm tra lõi kho đầy đủ trong WSL đã đạt. Kiểm tra phần mềm
-không thay cho nghiệm thu của người dùng hay kiểm chứng khoa học.
-
-## Phần giữ làm nền
-
-Lõi DT đầy đủ, profile tham số hóa, CAD V5, mô hình MuJoCo chức năng, bộ điều
-khiển toàn chu trình và các bằng chứng lịch sử vẫn được giữ để truy vết; chúng
-không cùng phạm vi với gói nghiên cứu 37 tệp. CAD V5 và baseline MuJoCo chưa
-đồng bộ hình học đầy đủ. Không dùng Unity hoặc Factory I/O.
-
-Bản đã nghiệm thu vẫn là `accepted-20261103-software-v2`. Gói thu gọn
-`candidate-20261116-a1-endpoint` đang chờ người dùng kiểm tra, không tự
-nâng thành accepted/stable/latest. Xem [lịch sử Docker](docker/RELEASES.md).
-
-Mục tiêu dài hạn tự chọn cấu hình PLC vẫn được giữ, nhưng không phải tuyên bố
-đã đạt của bài này. Quy tắc nhóm: [CONTRIBUTING.md](CONTRIBUTING.md).
+- [Bài báo tiếng Việt](reports/dt_cppps_manuscript_virtual_vi.pdf) ·
+  [Bài báo tiếng Anh](reports/dt_cppps_manuscript_virtual.pdf) ·
+  [Nguồn LaTeX và hồ sơ bằng chứng](paper/README.md)
+- [Bản bàn giao dự án](docs/TOM_TAT_DU_AN.md) ·
+  [Hướng dẫn chạy mô phỏng và Docker](docs/chay_goi_giam_sat.md) ·
+  [Nhật ký công việc](docs/nhat_ky_cong_viec.md)
+- [Lõi đối chiếu sự kiện](mujoco/event_window.py) ·
+  [Bộ giám sát băng tải](mujoco/eta_monitor.py) ·
+  [Kết quả độ trễ biến thiên](paper/evidence/network_jitter_replay.json)
+- [Lịch sử bản Docker và trạng thái nghiệm thu](docker/RELEASES.md) ·
+  [Quy tắc đóng góp](CONTRIBUTING.md)

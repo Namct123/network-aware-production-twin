@@ -2,6 +2,42 @@
   "checked_on": "2026-11-06",
   "human_verification": "pending",
   "sources": {
+    "E101": {
+      "key": "Kritzinger2018",
+      "doi": "10.1016/j.ifacol.2018.08.474",
+      "url": "https://repositum.tuwien.at/handle/20.500.12708/176517",
+      "locator": "evidence/notes.md, historical public literature record E101"
+    },
+    "E102": {
+      "key": "Hespanha2007",
+      "doi": "10.1109/JPROC.2006.887288",
+      "url": "https://web.ece.ucsb.edu/~hespanha/published/ncs_v15p.pdf",
+      "locator": "evidence/notes.md, historical public literature record E102"
+    },
+    "E103": {
+      "key": "Yates2021",
+      "doi": "10.1109/JSAC.2021.3065072",
+      "url": "https://arxiv.org/abs/2007.08564",
+      "locator": "evidence/notes.md, historical public literature record E103"
+    },
+    "E104": {
+      "key": "Ademujimi2022",
+      "doi": "10.3390/s22041430",
+      "url": "https://pure.psu.edu/en/publications/digital-twin-for-training-bayesian-networks-for-fault-diagnostics/",
+      "locator": "evidence/notes.md, historical public literature record E104"
+    },
+    "E105": {
+      "key": "Fu2025",
+      "doi": "10.1109/TASE.2025.3563320",
+      "url": "https://arxiv.org/abs/2506.07332",
+      "locator": "evidence/notes.md, historical public literature record E105"
+    },
+    "E106": {
+      "key": "Todorov2012",
+      "doi": "10.1109/IROS.2012.6386109",
+      "url": "https://doi.org/10.1109/IROS.2012.6386109",
+      "locator": "evidence/notes.md, historical public literature record E106"
+    },
     "E114": {
       "key": "Shao2023",
       "doi": "10.1016/j.mfglet.2022.11.009",
@@ -16,6 +52,15 @@
       "url": "https://www.nist.gov/publications/overarching-quality-evaluation-framework-additive-manufacturing-digital-twin",
       "locator": "NIST author abstract lines124-128 and publication metadata lines129-161",
       "scope": "Tracking quality issues through digital-twin development objects; primary author abstract read, full text not verified."
+    },
+    "E116": {
+      "key": "RFC7679",
+      "doi": "10.17487/RFC7679",
+      "url": "https://www.rfc-editor.org/rfc/rfc7679.html",
+      "checked_on": "2026-11-19",
+      "locator": "Sections 2 and 3 (definition and clock-related error sources)",
+      "scope": "IP send/receive timing boundaries and clock uncertainty. Application sample age uses acquisition and decision timestamps."
     }
-  }
+  },
+  "historical_sources": "E101–E106 transcribed from evidence/notes.md with original access limitations."
 }

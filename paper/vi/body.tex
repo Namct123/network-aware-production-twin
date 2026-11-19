@@ -1,0 +1,172 @@
+\section{Phát biểu bài toán và điều kiện áp dụng}
+\label{sec:formulation}
+% [claim:C106] [evidence:E013,E116]
+Xét một công đoạn sản xuất có mốc quan sát được tại thời điểm $t_a$ và một sự kiện hoàn tất nhị phân $e$ xảy ra sau đó. Bộ dự báo $P_m$ dùng các quan sát đủ điều kiện và lệnh đã phát đến thời điểm $t_a$ để ước lượng thời điểm sự kiện $\widehat t_m$ và khoảng dự báo $I_m=[\ell_m,u_m]$. Mốc có thể là một xung trên băng tải, dấu hiệu bắt đầu công đoạn quan sát được hoặc một lần chuyển mức đã được xác thực. Bộ dự báo và phép hiệu chỉnh của nó gắn với sự kiện và miền vận hành đang xét.
+
+Một quan sát được biểu diễn như sau:
+\begin{equation}
+ o_k=(s_k,r_k,n_k,y_k,q_k),\qquad A_k=t_k-s_k,
+\end{equation}
+trong đó $s_k$ là thời điểm nguồn ghi mẫu, $r_k$ là thời điểm nhận, $n_k$ là số thứ tự, $y_k$ là giá trị nhị phân của tín hiệu, $q_k$ là thông tin về chất lượng và $t_k$ là thời điểm ra quyết định. Quan sát đủ điều kiện khi đồng thời thỏa mãn:
+\begin{equation}
+ G_k=G_{\mathrm{clock}}\land G_{\mathrm{age}}\land G_{\mathrm{quality}}
+ \land G_{\mathrm{history}}\land G_{\mathrm{domain}}.
+\end{equation}
+Các điều kiện yêu cầu đồng hồ tương thích với $s_k\leq r_k\leq t_k$, tuổi mẫu nằm trong giới hạn cấu hình, chất lượng tín hiệu được xác định và đạt yêu cầu, lịch sử chuyển mức đủ và liên tục, và dự báo cùng phép hiệu chỉnh còn phù hợp với miền vận hành. Khi thiếu thông tin chất lượng, bộ giám sát cần ghi nhận sự thiếu hụt đó. Các phép thử dùng chung một đồng hồ mô phỏng. Việc căn chỉnh đồng hồ giữa các thiết bị vật lý chưa được triển khai.
+
+Độ mới được xét riêng cho từng quan sát. Trên cùng đồng hồ, $A_k=(r_k-s_k)+(t_k-r_k)$, nên mẫu già đi cả trên đường truyền lẫn trong hàng đợi xử lý của bộ giám sát. Khi thời gian nguồn là lúc lấy mẫu, số hạng thứ nhất có thể bao gồm thời gian từ lúc PLC lấy mẫu đến lúc gửi và thời gian chờ tại thiết bị trung gian. Phép đo độ trễ IP một chiều dùng các mốc gửi và nhận riêng và chịu ảnh hưởng của sai số đồng hồ~\cite{RFC7679}. Nếu độ lệch tuyệt đối của tuổi đo được $\widehat A_k$ có chặn trên $\delta$, điều kiện $\widehat A_k+\delta\leq A_{\max}$ bảo đảm tuổi thật nằm trong giới hạn. Đây là tiêu chí đề xuất cho triển khai. Các lượt phát lại dùng dấu thời gian chính xác trên cùng đồng hồ mô phỏng.
+
+Phương pháp yêu cầu một sự kiện có thể dự báo, một mốc có trước sự kiện, một miền vận hành đã hiệu chỉnh và quan hệ tường minh giữa lệnh tại chỗ với công đoạn được quan sát. Phương pháp chỉ áp dụng khi dữ liệu hiện có đủ để dự báo sự kiện, các thay đổi lệnh có ảnh hưởng được biết và có thể phân biệt các công đoạn cạnh tranh. Mỗi phiên giám sát theo dõi một công đoạn. Phôi chồng lấn và việc tự động gán lại sự kiện cho từng phôi nằm ngoài phần triển khai được đánh giá.
+
+\section{Phương pháp giám sát}
+\subsection{Tách dự báo và đối chiếu sự kiện}
+% [claim:C107] [evidence:E009,E012,E013]
+Hình~\ref{fig:monitor-architecture} trình bày hai đầu vào của lõi đối chiếu. Bộ dự báo cung cấp khoảng thời gian dự kiến, còn lõi đối chiếu dùng khoảng này cùng dữ liệu nhị phân đủ điều kiện. Tọa độ băng tải, phương trình cơ cấu chấp hành, hình học robot, địa chỉ PLC và lời gọi MuJoCo thuộc bộ nối riêng của từng công đoạn. Khi đổi thiết bị, logic đối chiếu có thể được dùng lại. Thiết bị mới vẫn cần cách ánh xạ tín hiệu, bộ dự báo, phép hiệu chỉnh và điều kiện sử dụng dữ liệu riêng. Việc dùng lại giao diện chưa chứng minh rằng mô hình đã hiệu chỉnh có thể chuyển trực tiếp sang máy khác.
+
+Với dự báo dạng điểm và bán kính phần dư thực nghiệm, khoảng được triển khai là:
+\begin{equation}
+ I_m=[\max(t_a,\widehat t_m-r_m),\widehat t_m+r_m],\quad
+ r_m=\max_{i\in\mathcal D_{\mathrm{cal}}}|t_{e,i}-\widehat t_{m,i}|.
+\end{equation}
+Bán kính được xác định trên một tập hiệu chỉnh riêng gồm các ca bình thường. Đây là giá trị lớn nhất quan sát được trên tập đó. Mức tin cậy thống kê và xác suất của một sự kiện tương lai chưa được xác lập. Cách tính đơn giản này giúp kiểm tra trực tiếp khác biệt về sai số dự báo và độ rộng của khoảng.
+
+\input{figures/architecture}
+
+\subsection{Nhận định, thiếu bằng chứng và nguồn của cảnh báo}
+% [claim:C108] [evidence:E012,E013]
+Khi xác định được cạnh lên tại thời điểm nguồn $s_k$, sự kiện được ghi nhận là đến sớm nếu $s_k<\ell_m$, đến muộn nếu $s_k>u_m$, và phù hợp với khoảng dự báo trong các trường hợp còn lại. Nếu chưa thấy cạnh đích, bộ giám sát chỉ báo thiếu tiến độ sau khi đủ số mẫu hợp lệ liên tiếp thỏa mãn $s_k>u_m$. Nghiên cứu tình huống dùng hai mẫu. Nếu quan sát hợp lệ đầu tiên đã ở mức cao, thời điểm cạnh lên chưa quan sát được và được ghi là chưa xác định.
+
+Khi $G_k$ sai, bộ giám sát báo thiếu bằng chứng. Việc mất lịch sử chuyển mức làm phiên đối chiếu hiện tại mất hiệu lực. Các gói đến sau tự chúng chưa thể khôi phục đoạn lịch sử đã mất. Khi mô hình thực nghiệm nằm ngoài miền sử dụng, bộ nối có thể dùng bộ dự báo dự phòng theo giới hạn kỹ thuật. Cảnh báo khi đó được ghi nhận là kết quả của phương án dự phòng, tách riêng với kết quả của mô hình học.
+
+Khi có độ trễ, việc chưa nhận cạnh lên tại thời điểm quyết định chỉ cho biết bộ giám sát chưa thấy sự kiện. Một gói cũ phản ánh công đoạn đến thời điểm nguồn của gói đó. Đầu ra giám sát là nhận định về sự không phù hợp giữa tiến độ dự kiến và dữ liệu đủ điều kiện. Việc phân loại lỗi cảm biến, đường truyền hay truyền động cần thêm bằng chứng. Trong nghiên cứu này, đầu ra giám sát chỉ mang tính tư vấn. PLC và cơ cấu chấp hành không nhận lệnh từ bộ giám sát.
+
+\subsection{Học từ dữ liệu có trước sự kiện và phương án đối chứng}
+% [claim:C109] [evidence:E009,E012]
+Phần dư ước lượng bằng mô hình học có thể bổ sung cho thời điểm sự kiện danh định:
+\begin{equation}
+ \widehat t_{\mathrm{learned}}=\widehat t_{\mathrm{base}}+b+w^T\widetilde\phi.
+\end{equation}
+Các đặc trưng $\phi$ phải có sẵn trước sự kiện đích. Chuẩn hóa dữ liệu, khớp tham số, chọn mô hình và hiệu chỉnh khoảng sử dụng các tập dữ liệu đã phân riêng. Đối chứng dùng cùng dự báo cơ sở rồi cộng phần dư trung bình trên tập huấn luyện. Cách này giúp kiểm tra mức cải thiện của mô hình học đến từ việc sửa một độ lệch có hệ thống đến đâu. Để chọn mô hình, cần xem cả khoảng dự báo, số báo nhầm, tỷ lệ loại dữ liệu và thời điểm cảnh báo bên cạnh sai số dự báo dạng điểm.
+
+\section{Bệ thử ảo và quy trình thí nghiệm}
+\subsection{Bộ nối cho từng công đoạn}
+% [claim:C110] [evidence:E003,E009,E012,E106]
+Bệ thử là một trạm sản xuất ảo có băng tải. MuJoCo mô phỏng hệ nhiều vật thể và tiếp xúc~\cite{Todorov2012}. Đầu vào của bộ giám sát được tách khỏi vị trí do trình mô phỏng cung cấp và nhãn lỗi dùng để chấm kết quả. Trạm còn có cơ cấu đẩy và robot giàn. Phép thử băng tải chỉ xét một phôi dịch chuyển giữa hai vị trí cảm biến quang, tách khỏi chu trình gắp và thả hoàn chỉnh. CAD V5 và mô hình MuJoCo dùng làm mốc có hình học khác nhau. Nghiên cứu đánh giá từng mô hình theo đúng vai trò của nó và chưa xác nhận chúng đã đồng bộ với một máy thật đã hiệu chỉnh.
+
+Bộ nối lấy lúc kết thúc xung chiếm chỗ tại cảm biến đầu làm mốc. Gọi $L$ là chiều dài danh định của phôi, $D_p$ là quãng đường tích phân từ lệnh trong thời gian xung, $v$ là tốc độ đặt không đổi, và $d$ là quãng đường còn lại giữa hai sự kiện. Khi đó:
+\begin{equation}
+ \widehat g=L/D_p,\qquad \widehat t_{\mathrm{pulse}}=t_a+d/(v\widehat g).
+\end{equation}
+Ridge sử dụng độ dài xung, tốc độ đặt và tích của hai giá trị này. Các đặc trưng được chốt khi xung kết thúc. Nhãn là dấu thời gian lấy mẫu của cạnh tín hiệu ở cảm biến quang phía sau. Phép so sánh thực nghiệm chỉ nhận các đoạn có lệnh chạy tiến không đổi. Chu kỳ lấy mẫu nguồn là 20~ms và chiều dài phôi sơ bộ là 60~mm. Đây là thông số của bệ thử trong bài. Việc hiệu chỉnh trên máy thật còn để ngỏ.
+
+Bộ nối kiểm tra miền giá trị của các đặc trưng huấn luyện và điều kiện hiệu chỉnh đã lưu. Khi chiều dài phôi, khoảng cách giữa cảm biến, chu kỳ lấy mẫu hoặc lịch sử lệnh thay đổi, khoảng dự báo thực nghiệm cũ không được dùng lại. Phương án dự phòng theo giới hạn kỹ thuật của xung được ghi riêng. Chất lượng tín hiệu không hợp lệ hoặc mất lịch sử khiến mô hình dừng đưa ra nhận định. Các bước kiểm tra này chỉ bao quát những điều kiện đã nêu. Hiệu lực trên toàn miền vận hành và rủi ro ngoài thực tế chưa được xác lập.
+
+\subsection{Chia dữ liệu và cố định các phép so sánh}
+% [claim:C111] [evidence:E009]
+Đợt mô phỏng không có lỗi gồm 61 đoạn theo các điều kiện xác định trước: 32 đoạn huấn luyện, 8 đoạn chọn mô hình, 8 đoạn hiệu chỉnh khoảng sai số, 9 đoạn kiểm thử bình thường và 4 đoạn trong điều kiện thay đổi. Các bộ ba tốc độ, hệ số khuếch đại và ma sát không trùng nhau giữa các tập. Tuy nhiên, số cặp bản ghi quan sát và lệnh khác nhau thực sự lần lượt là 16, 4, 4, 9 và 4. Nguyên nhân là thay đổi ma sát trong ba tập đầu có thể tạo bản ghi giống nhau. Không có cặp nào trùng giữa các tập. Các điều kiện thiết kế và bản ghi lặp cần được xét khi diễn giải số lượng phép thử.
+
+Hệ số phạt Ridge được chọn trong các giá trị $0.01$, $0.1$, $1$ và $10$ theo sai số tuyệt đối trung bình (MAE) trên tập chọn mô hình. Tham số chuẩn hóa và trọng số chỉ được khớp trên tập huấn luyện. Mô hình được chốt trước khi tạo dữ liệu hiệu chỉnh và kiểm thử. Đối chứng bù hằng số được thêm sau thử nghiệm ban đầu và ghi nhận là bổ sung hậu kiểm. Giá trị bù chỉ tính từ tập huấn luyện. Đặc trưng, cách chọn hệ số phạt và trọng số Ridge được giữ sau khi xem kết quả kiểm thử. Lần tạo dữ liệu đầu tiên thất bại trước khi có đoạn huấn luyện dùng được do bộ thử kế thừa cấu hình tốc độ suy giảm không tương thích. Hồ sơ lưu lại cả lần thử thất bại và bản sửa cục bộ cho bộ thử.
+
+% [claim:C112] [evidence:E012,E013]
+Đánh giá giám sát dùng lại 9 bản ghi kiểm thử bình thường và 4 bản ghi điều kiện thay đổi. Với mỗi điều kiện kiểm thử bình thường, nhóm thêm hai ca: mất phản hồi ở cảm biến đích và truyền động bị đứng. Tổng cộng có 31 bản ghi. Ba phương pháp và năm kịch bản truyền tạo 465 lượt phát lại. Các trường hợp gồm nhận tức thời, trễ 40~ms, trễ 120~ms làm dữ liệu quá cũ, một khoảng gián đoạn ngắn sau xung, và trường hợp không xác định được chất lượng tín hiệu đích. Trọng số và bán kính hiệu chỉnh riêng của mỗi phương pháp được giữ cố định. Đây là phép phát lại thăm dò dựa trên các ca đã có. Độ trễ mạng thật chưa được đo ở bước này.
+
+Các chỉ tiêu gồm sai số dự báo điểm, cảnh báo trong đoạn bình thường và đoạn có lỗi, loại dữ liệu, nguồn của cảnh báo khi dùng dự phòng và thời điểm cảnh báo khi so theo cùng ca. Bản ghi kết thúc trước khi có đủ dữ liệu xác nhận được đánh dấu là dừng quan sát sớm. Với bản ghi đó, chưa thể kết luận công đoạn bình thường hay đã bỏ sót lỗi. Thời điểm chèn lỗi và trạng thái trình mô phỏng chỉ dùng để chấm kết quả. Những lượt phát lại cùng một bản ghi là các biến thể thử phần mềm có đối chứng trên cùng dữ liệu.
+
+Phần kết quả trả lời ba câu hỏi. Sai số thời điểm nhỏ hơn có giúp cảnh báo sớm hơn không? Khi giám sát từ xa bằng một khoảng dự báo cố định, việc chọn mốc thời gian ảnh hưởng thế nào đến cảnh báo? Cùng một logic đối chiếu có dùng được cho công đoạn khác với bộ dự báo và phản hồi riêng không? Phép so sánh mô hình đáp ứng xem xét lại câu hỏi thứ nhất. Phân tích hậu kiểm về lấy mẫu và tiếp xúc khảo sát các sai lệch quan sát được trong phép thử mốc thời gian.
+
+\section{Kết quả}
+\subsection{Sai số dự báo và thời điểm cảnh báo}
+% [claim:C113] [evidence:E009,E012]
+\input{vi/generated/eta_ml_table}
+Trên 9 đoạn kiểm thử bình thường, MAE của Ridge là 15,4~ms, so với 18,1~ms khi bù hằng số và 98,5~ms khi dự báo theo xung chưa bù. Mức cải thiện so với đối chứng bù đơn giản khoảng 2,7~ms. Nghiên cứu chưa kết luận về ý nghĩa thống kê của chênh lệch này. Trong 4 điều kiện thay đổi, Ridge có sai số lớn hơn cách bù hằng số (38,3 so với 28,5~ms). Cả bốn nằm ngoài miền giá trị của các đặc trưng huấn luyện. Với chu kỳ lấy mẫu và số điều kiện thiết kế còn hạn chế, chưa thể suy ra độ chính xác thời gian nhỏ hơn chu kỳ lấy mẫu trên thiết bị vật lý.
+
+Hình~\ref{fig:prediction-warning} đặt sai số dự báo bên cạnh bán kính hiệu chỉnh. Bán kính hiệu chỉnh là 140,0~ms với dự báo theo xung, 42,9~ms với bù hằng số và 65,0~ms với Ridge. Ridge có sai số trung bình nhỏ hơn trên tập kiểm thử bình thường và dùng khoảng dự báo rộng hơn đối chứng bù hằng số. Tám đoạn hiệu chỉnh chỉ chứa bốn cặp bản ghi đầu vào khác nhau. Các bán kính là giá trị thực nghiệm trên tập này và chưa có bảo đảm thống kê về độ bao phủ.
+
+\input{figures/prediction_warning}
+
+\subsection{Cảnh báo và trường hợp thiếu bằng chứng}
+% [claim:C114] [evidence:E012,E013]
+\input{vi/generated/eta_monitor_table}
+Khi nhận tức thời, mỗi phương pháp đều cảnh báo ở cả 18 đoạn có lỗi và không cảnh báo ở 9 đoạn bình thường. Khi trễ 40~ms, hai cách có hiệu chỉnh đều cảnh báo ở 18/18 đoạn lỗi, còn cách theo xung chưa bù cảnh báo ở 16 đoạn. Hai lượt theo xung còn lại kết thúc trước khi đủ thời gian xác nhận cạnh đến muộn, nên chưa đủ dữ liệu để kết luận có bỏ sót lỗi. Khi dữ liệu truyền đến vẫn dùng được, bốn bản ghi bình thường trong điều kiện thay đổi sử dụng phương án kỹ thuật dự phòng và không phát cảnh báo. Kết quả này được tính riêng cho phương án dự phòng.
+
+So với bù hằng số, Ridge cảnh báo cùng lúc trong hai lượt lỗi nhận tức thời và muộn hơn 20--40~ms trong 16 lượt còn lại. Không có lượt nào Ridge cảnh báo sớm hơn. Thứ tự này được giữ ở mức trễ 40~ms. Kết quả mô tả cho thấy cần đo trực tiếp thời điểm cảnh báo khi đánh giá quyết định giám sát.
+
+Trong kịch bản dữ liệu quá cũ, toàn bộ đầu vào bị loại trước khi có dự báo dùng được. Gián đoạn sau xung và trường hợp chất lượng tín hiệu đích không xác định khiến việc đối chiếu dừng sau dự báo ban đầu. Bộ giám sát không phát cảnh báo vì thiếu căn cứ. Cả chín cặp mất tín hiệu và truyền động bị đứng đều có mã băm giống nhau cho bản ghi quan sát được chấp nhận và bản ghi lệnh đã phát. Vì vậy, chưa thể xác định duy nhất nguyên nhân vật lý và 18 đoạn có lỗi không đại diện cho 18 mẫu quan sát độc lập.
+
+\subsection{Điều kiện mới: mốc thời gian và giới hạn tuổi}
+% [claim:C117] [evidence:E014]
+Quy trình tiếp theo được lưu trước khi xem kết quả (phiên bản mã \texttt{5a39fe5}). Quy trình dùng ba tốc độ đặt, hai hệ số khuếch đại và hai vị trí dọc ban đầu, tạo 12 điều kiện. Các cặp tốc độ và hệ số khuếch đại không trùng với đợt học trước. Với mỗi điều kiện, ba ca bình thường, mất phản hồi đích và truyền động bị đứng tạo tổng cộng 36 bản ghi. Bốn cách kết hợp mốc thời gian và ngưỡng tuổi, cùng năm kịch bản truyền, tạo 720 lượt phát lại đối chứng trên các bản ghi đó. Bộ dự báo bù hằng số được giữ cố định. Không huấn luyện lại và không chỉnh ngưỡng. Mục tiêu không phát cảnh báo trên các đoạn bình thường là tiêu chí đếm trên mẫu đã thử. Xác suất cảnh báo nhầm trong quần thể chưa được ước lượng.
+
+Hai yếu tố được thay đổi là mốc đối chiếu (nguồn hoặc nhận) và trạng thái lọc theo tuổi mẫu (bật hoặc tắt). Tất cả phương án đều giữ các bước kiểm tra chất lượng, lịch sử chuyển mức và miền áp dụng, đồng thời dùng cùng khoảng dự báo khi đủ điều kiện. Phương án theo thời gian nhận chủ ý lấy thời điểm nhận đối chiếu với khoảng neo theo thời gian nguồn để đo ảnh hưởng của việc dùng mốc thời gian. Phép thử này không dùng bộ logic PLC truyền thống làm đối chứng. Phương án tắt ngưỡng chỉ đổi giới hạn tuổi trong cấu hình riêng của bộ nhận. Sau khi kết thúc ghi ở nguồn, các gói còn chờ được chuyển nốt, không sinh thêm quan sát nguồn.
+\input{vi/generated/network_clock_table}
+\input{figures/timeline}
+
+Sáu bản ghi bình thường bắt đầu khi cảm biến đầu đã ở mức cao, nên không thể thu lại xung chiếm chỗ hoàn chỉnh. Chỉ sáu trong 12 điều kiện bình thường đủ căn cứ dự báo thực nghiệm khi nhận tức thời. Ngay cả khi không trễ, phương án theo thời gian nguồn vẫn phát hai cảnh báo trên sáu bản ghi này. Phép hiệu chỉnh cố định do đó không đạt mục tiêu không báo nhầm ở điều kiện mới. Nhóm giữ nguyên phép hiệu chỉnh sau khi xem kết quả.
+
+Ở mức trễ 80~ms, đối chiếu theo thời gian nguồn và thời gian nhận lần lượt phát hai và năm cảnh báo trên cùng sáu bản ghi bình thường đủ điều kiện. Với nhận tức thời, trễ 40~ms và trễ 80~ms, mỗi phương án cảnh báo ở 12 trong 24 đoạn lỗi. Mười hai đoạn còn lại thiếu xung đủ điều kiện. Hai dạng lỗi mất tín hiệu và truyền động bị đứng tạo 12 cặp có đầu vào giống nhau. Trong 36 bản ghi có 24 cặp quan sát và lệnh khác nhau. Hình~\ref{fig:source-timeline} minh họa cơ chế này. Ở các đoạn lỗi có trễ và đủ dữ liệu, cách dùng mốc nhận có thể báo thiếu sự kiện trước khi mẫu mới nhất đã nhận có dấu thời gian nguồn vượt cuối khoảng dự báo. Điều này cho thấy một sai lệch do cách dùng mốc thời gian. Việc xác định duy nhất nguyên nhân lỗi vẫn cần thêm dữ liệu.
+
+Ở mức trễ 120~ms, giới hạn tuổi 100~ms làm toàn bộ đầu vào bị loại. Khi tắt giới hạn, cách theo thời gian nguồn vẫn có sáu bản ghi bình thường đủ điều kiện và hai cảnh báo, còn cách theo thời gian nhận có năm cảnh báo. Khi bật giới hạn, số cảnh báo bằng không vì bộ giám sát không kết luận. Gián đoạn sau xung làm lịch sử mất hiệu lực ở cả bốn phương án. Cách dùng mốc nguồn tránh được các cảnh báo phát sinh thêm do trễ trong bộ thử này. Mốc bị thiếu và phép hiệu chỉnh chưa phù hợp vẫn là hai vấn đề riêng.
+
+\subsection{Độ trễ biến thiên và gói đến đảo thứ tự}
+% [claim:C122] [evidence:E019]
+Phép phát lại thăm dò dùng lại 36 bản ghi băng tải và bộ dự báo bù hằng số đã chốt. Với ba giá trị khởi tạo bộ sinh ngẫu nhiên (11, 23, 47), độ trễ từng gói được sinh độc lập theo phân phối log-chuẩn, có trung vị 80~ms và độ lệch chuẩn trên thang log là 0,25, sau đó chặn trong khoảng 60--120~ms. Ở cách truyền thứ nhất, bộ đệm giữ thứ tự và có thể làm tăng độ trễ. Ở cách thứ hai, gói được xử lý theo thời điểm đến nên có thể vượt gói gửi trước. Mỗi cách được chạy với giới hạn tuổi 100~ms bật hoặc tắt. Bộ giám sát đều đối chiếu theo thời gian nguồn và giữ bước kiểm tra lịch sử liên tục. Việc đánh giá diễn ra khi gói tới. Phép phát lại không chủ ý bỏ gói hoặc thêm quan sát. Mỗi tổ hợp có 108 lượt (36 bình thường, 72 có lỗi), tổng cộng 432 lượt phát lại trên cùng các bản ghi.
+
+Khi giữ thứ tự, 2964 trong 12204 lượt gói đến vượt giới hạn tuổi. Khi cho phép đảo thứ tự, 2232 lượt gói vượt ngưỡng và 3204 lượt đến sau một gói có số thứ tự lớn hơn. Khi bật giới hạn tuổi, cả hai cách truyền đều không có dự báo thực nghiệm dùng được trong bất kỳ lượt nào. Khi tắt giới hạn, cách giữ thứ tự có dự báo dùng được ở 18 lượt bình thường và 36 lượt có lỗi, lần lượt phát 6 và 36 cảnh báo. Khi gói đến đảo thứ tự, tắt giới hạn tuổi vẫn không khôi phục được dự báo. Kết quả cho thấy bước kiểm tra lịch sử liên tục hiện tại làm giảm tỷ lệ công đoạn có thể giám sát trong các kịch bản đã thử. Khả năng duy trì phát hiện khi độ trễ thay đổi và việc chẩn đoán lỗi mạng thật vẫn cần kiểm chứng.
+
+\subsection{Hậu kiểm mô hình lấy mẫu và chuyển động}
+% [claim:C118] [evidence:E015]
+Phép hậu kiểm phân biệt giới hạn lấy mẫu lý tưởng với hiệu lực thực tế của mô hình. Giả sử tốc độ vật lý không đổi, chiều dài phôi theo hướng chuyển động $L$ đã biết, chùm tia lý tưởng dạng điểm, và cạnh lên, cạnh xuống, cạnh đích được lấy mẫu chậm lần lượt $\epsilon_r,\epsilon_f,\epsilon_e\in[0,T_s]$. Ước lượng theo xung khi đó thỏa mãn:
+\begin{equation}
+ \begin{aligned}
+ \widetilde t_e-\widehat t_e&=\epsilon_e-(1+d/L)\epsilon_f+(d/L)\epsilon_r,\\
+ |\widetilde t_e-\widehat t_e|&\leq(1+d/L)T_s.
+ \end{aligned}
+\end{equation}
+Ở đây, $d$ là quãng đường còn lại và $T_s$ là chu kỳ lấy mẫu. Các giá trị của bệ thử cho bán kính lý tưởng 86,7~ms. Chỉ hai trong sáu bản ghi bình thường có xung đầy đủ nằm trong giới hạn này. Dữ liệu vị trí chỉ dùng để chấm cho thấy tốc độ trung bình sau xung cao hơn tốc độ trung bình trong xung ở cả sáu bản ghi, với chênh lệch 5,9--7,9\%. Kết quả cho thấy giả thiết tốc độ không đổi bị vi phạm. Các sai số hình học hoặc động lực học khác chưa được tách riêng. Phép hậu kiểm chưa tạo bộ dự báo mới đã hiệu chỉnh và không sửa kết quả báo nhầm đã quan sát. Bộ trích đặc trưng ngoại tuyến cũng được sửa để từ chối trường hợp cảm biến đầu đã ở mức cao ngay từ đầu vì cạnh lên chưa được quan sát. Tất cả 61 kết quả của đợt huấn luyện ban đầu tái lập nguyên vẹn sau bản sửa này.
+
+\subsection{Phép đối chứng về tiếp xúc và khởi động}
+% [claim:C119] [evidence:E016]
+Một can thiệp hậu kiểm tiếp theo trong mô phỏng dùng lại 12 điều kiện bình thường với bốn biến thể ghép cặp: giữ nguyên tiếp xúc, chờ ổn định 0,4~s trước khi bắt đầu ghi, cho bề mặt cầu nối chuyển động nhân tạo, và kết hợp hai can thiệp. Hình học, cấu hình sản xuất, trọng số dự báo và khoảng giám sát được giữ nguyên. Ở biến thể không đổi, các bản ghi quan sát, lệnh và vị trí dùng để chấm của 12 điều kiện tái lập đúng từng byte so với tệp trước đó. Mỗi biến thể vẫn chỉ có sáu xung đầy đủ. Các trường hợp này dùng lại điều kiện cũ nên không tạo thành tập kiểm chứng độc lập mới.
+
+MAE của dự báo theo xung chưa bù lần lượt là 95,6, 95,6, 32,2 và 28,9~ms. Giới hạn lấy mẫu lý tưởng bao phủ lần lượt 2, 2, 6 và 6 trong sáu sự kiện đích đủ điều kiện. Khi bề mặt cầu nối chuyển động, mức chênh lệch giữa tốc độ trung bình sau xung và trong xung giảm còn khoảng $-0.03$ đến $+0.09$\%, so với $+5.9$ đến $+7.9$\% ở biến thể không đổi. Nhật ký chỉ dùng để chấm ghi lực tiếp xúc với cầu nối trong từng xung đủ điều kiện. Khoảng bù hằng số cố định bao phủ bốn sự kiện đích ở trường hợp không đổi và không bao phủ sự kiện nào trong hai biến thể có cầu nối chuyển động. Điều này cho thấy phép hiệu chỉnh phụ thuộc vào chế độ tiếp xúc. Việc áp vận tốc nhân tạo lên bề mặt chỉ phục vụ chẩn đoán mô phỏng. Nghiên cứu chưa từ can thiệp này đề xuất sửa phần cứng, xác lập bộ dự báo trực tuyến đã sửa, hay xác nhận động lực tiếp xúc của dây chuyền thật.
+
+
+\subsection{So sánh mô hình đáp ứng theo quy trình định trước}
+% [claim:C120] [evidence:E017]
+Một giả thuyết dự báo mới biểu diễn tốc độ sau mốc phát lệnh quan sát được $t_0$ bằng $v(a)=V(1-e^{-a/\tau})$, với $a=t-t_0$. Đặt $F_\tau(a)=a-\tau(1-e^{-a/\tau})$ và $F_0(a)=a$. Từ thời điểm cạnh lên $t_r$ và cạnh xuống $t_f$ tại cảm biến đầu, suy ra $V=L/[F_\tau(t_f-t_0)-F_\tau(t_r-t_0)]$ và giải phương trình:
+\begin{equation}
+ V\{F_\tau(\widehat t_e-t_0)-F_\tau(t_f-t_0)\}=d.
+\end{equation}
+Dự báo trực tuyến chỉ dùng xung đã hoàn thành, mốc phát lệnh, hình học đã biết và một tham số đáp ứng khớp từ trước. Tham số này mô tả đáp ứng giả định. Hằng số động cơ vật lý và quy luật tiếp xúc theo vị trí chưa được nhận dạng.
+
+Quy trình và mã được chốt trước khi tạo dữ liệu mới. Mười hai đoạn huấn luyện bình thường dùng để chọn $\tau=0.1$~s trong bảy ứng viên cố định và khớp đối chứng bù hằng số. Mô hình được chốt trước khi tạo 12 đoạn hiệu chỉnh riêng. Các khoảng dựa trên phần dư cực đại của từng phương pháp được cố định trước đánh giá. Với mỗi điều kiện trong tám điều kiện kiểm thử riêng, nhóm tạo đoạn bình thường, đoạn mất phản hồi đích và đoạn truyền động bị đứng. Bốn đoạn bổ sung bắt đầu khi cảm biến đầu ở mức cao để kiểm tra trường hợp thiếu xung. Tổng cộng 52 bản ghi được dùng trong 420 lượt phát lại. Các cặp lệnh và hệ số khuếch đại của tập huấn luyện, hiệu chỉnh và kiểm thử bình thường tách biệt với nhau và với các đợt thử trước. Phép thử cảm biến ở mức cao ban đầu dùng lại các cặp lệnh và hệ số của tập kiểm thử. Tám cặp mất tín hiệu và truyền động bị đứng có cùng đầu vào đủ điều kiện.
+
+\input{vi/generated/startup_eta_table.tex}
+Dự báo theo mô hình đáp ứng giảm MAE kiểm thử bình thường khoảng 5,2~ms so với đối chứng bù hằng số vừa khớp, đồng thời có bán kính hiệu chỉnh rộng hơn. Khi nhận tức thời hoặc trễ 80~ms, tất cả phương pháp đều không cảnh báo trong tám đoạn bình thường và cảnh báo ở cả 16 đoạn lỗi. Trong so sánh ghép cặp khi nhận tức thời, mô hình đáp ứng cảnh báo muộn hơn 20--80~ms ở 14 đoạn lỗi, cùng lúc ở hai đoạn, và không sớm hơn ở đoạn nào. Ở mức trễ 120~ms, toàn bộ dữ liệu vượt giới hạn tuổi 100~ms. Gián đoạn sau xung hoặc chất lượng tín hiệu đích không xác định làm dừng phát cảnh báo. Bốn bản ghi có tín hiệu ở mức cao lúc đầu không tạo được dự báo. Các kết quả thiếu bằng chứng được ghi riêng. Phép so sánh mới giữ lại các kết quả bất lợi trước đó và chưa cho thấy mức giảm báo nhầm có thể áp dụng chung. Các tham số được giữ nguyên sau khi đánh giá.
+
+\subsection{Giám sát xi lanh ở công đoạn ảo thứ hai}
+% [claim:C121] [evidence:E018]
+Cùng lõi đối chiếu theo khoảng được thử trên một lần duỗi riêng lẻ của xi lanh đẩy A1 trong trạm MuJoCo. Bộ nối lấy mốc lúc phát lệnh duỗi khi công tắc vị trí thu về đang bật và công tắc vị trí duỗi hết chưa bật. Bộ dự báo tính thời gian danh định bằng hành trình chia cho tốc độ đặt của bộ thử, sau đó cộng phần dư nhỏ nhất và lớn nhất từ sáu đoạn bình thường dùng để hiệu chỉnh hai cận. Đối chứng là khoảng cố định lấy từ thời lượng nhỏ nhất và lớn nhất của chính sáu đoạn đó, với cùng các bước kiểm tra dữ liệu. Tốc độ đặt là đầu vào của bộ thử ảo. Chưa giả định có tín hiệu đo tương ứng trên PLC điều khiển van đóng mở. Phép hiệu chỉnh được chốt trước khi kiểm thử 12 đoạn ở hai tốc độ khác và hai thời điểm phát lệnh. Các đoạn này cho 120 lượt phát lại.
+
+Khi nhận tức thời và khi trễ 80~ms, tại mỗi mức trễ cả hai phương pháp đều không cảnh báo trong bốn đoạn bình thường và phát hiện sai lệch trong cả tám đoạn lỗi. Hình~\ref{fig:a1-paired} cho thấy thời gian cảnh báo sớm hơn trên từng ca. Khi nhận tức thời, khoảng theo tốc độ báo sớm hơn 60--240~ms trong bốn đoạn giảm tốc và 60--260~ms trong bốn đoạn mất tín hiệu cuối hành trình so với khoảng cố định đã hiệu chỉnh. Trễ 120~ms vượt ngưỡng tuổi 100~ms. Gián đoạn và chất lượng tín hiệu công tắc không xác định cũng làm phép so sánh mất hiệu lực. Việc dùng tín hiệu công tắc hành trình thực sự riêng cho xi lanh minh họa khả năng dùng lại lõi đối chiếu. Nhận dạng hệ khí nén, phân lập nguyên nhân lỗi, hiệu năng dưới tải và chuyển sang máy thật khác đều cần kiểm chứng.
+
+\input{vi/generated/a1_paired_figure}
+
+\section{Thảo luận}
+% [claim:C115] [evidence:E012,E013,E014,E015,E016,E017,E018,E116]
+\subsection{Sử dụng cùng logic PLC tại chỗ}
+PLC tại chỗ đọc trực tiếp các công tắc nên có thể thực hiện chu trình và báo quá thời gian mà không cần chờ đường truyền giám sát. Phép thử mốc thời gian đo hậu quả khi diễn giải sai thời điểm quan sát tại bộ giám sát từ xa. Phép so sánh A1 đo hiệu quả của việc tính thời hạn theo tốc độ đã biết. Nếu có cùng thông tin tốc độ, PLC cũng có thể triển khai quy tắc đó. Với hệ thống cần giám sát từ xa, đóng góp của khung là cung cấp cách dùng chung để kết hợp dự báo của từng công đoạn với các điều kiện cho phép dữ liệu nhận được làm căn cứ phát cảnh báo.
+
+Khi bản ghi đầu vào của hai lỗi mất phản hồi và truyền động bị đứng giống nhau, bộ giám sát tất định dùng các đầu vào đó cho cùng đầu ra. Việc quy nguyên nhân cần thêm bằng chứng, ví dụ tín hiệu xác nhận truyền động đang chuyển động hoặc một phép quan sát độc lập về phôi đi qua. Mẫu quá cũ và mất lịch sử cũng giới hạn khả năng đánh giá. Trong các lượt phát lại, việc không kết luận tránh phát cảnh báo thiếu căn cứ và đồng thời làm giảm số công đoạn có thể đánh giá.
+
+\subsection{Phạm vi của bằng chứng}
+Hai bộ nối cho cảm biến quang và A1 sử dụng các mốc, phản hồi và phép hiệu chỉnh khác nhau trong cùng một trạm ảo. Điều này cho thấy có thể dùng lại giao diện đối chiếu. Máy khác cần cách ánh xạ sự kiện và kiểm chứng riêng. Dữ liệu tất định và trùng lặp một phần, đối chứng bổ sung sau thử nghiệm ban đầu, bản ghi kiểm thử được dùng lại và khoảng hiệu chỉnh theo giá trị cực đại đều giới hạn cách suy rộng từ số lượt phát lại. Thí nghiệm chưa ước lượng tỷ lệ lỗi ngoài hiện trường, hiệu năng thời gian thực cứng hay khả năng phục hồi sản xuất.
+
+\subsection{Rủi ro đối với tính hợp lệ và lộ trình triển khai thật}
+Phép phát lại với độ trễ biến thiên dùng độ trễ tổng hợp có giới hạn và dùng lại các bản ghi ảo. Kết quả cho biết quy tắc kiểm tra tính liên tục hiện tại hoạt động thế nào trong các lịch giao gói đã thử. Tần suất vi phạm trên mạng thật chưa được ước lượng. Để khôi phục khả năng giám sát, cần kiểm chứng một chính sách sắp thứ tự hoặc lưu đệm cùng ảnh hưởng của nó đến tuổi dữ liệu và thời điểm cảnh báo.
+
+Để so sánh trên máy thật, cần căn chỉnh đồng hồ lấy mẫu và đồng hồ nhận, đo giới hạn sai số $\delta$, và ghi lại biến thiên của tuổi mẫu và tính liên tục của số thứ tự. Tiêu chí tuổi dữ liệu ở Mục~\ref{sec:formulation} dành một phần giới hạn cho sai số này. Với cùng tải và điều kiện vận hành, cần so bộ giám sát từ xa với quy tắc quá thời gian trong PLC tại chỗ và với thời hạn phụ thuộc điều kiện nếu PLC có tín hiệu tốc độ cần thiết. Số cảnh báo nhầm, thời điểm cảnh báo và tỷ lệ công đoạn có đủ bằng chứng cần được đo riêng. Cần xác nhận ánh xạ tín hiệu và đáp ứng xi lanh trên thiết bị thật trước khi suy rộng sang máy khác hoặc đánh giá độ tin cậy.
+
+\section{Kết luận}
+% [claim:C116] [evidence:E009,E012,E013,E014,E018,E019]
+Khung kết hợp dự báo riêng cho từng công đoạn với một lõi đối chiếu dùng chung. Trong phép phát lại độ trễ biến thiên, không còn dự báo dùng được khi bật giới hạn tuổi và giữ quy tắc kiểm tra lịch sử liên tục. Ở mức trễ phát lại 80~ms, cách dùng thời gian nguồn giảm cảnh báo nhầm từ năm xuống hai trên sáu bản ghi băng tải đủ điều kiện. Sáu bản ghi khác bị loại vì thiếu xung hoàn chỉnh. Hai cảnh báo nhầm đã xuất hiện khi nhận tức thời. Ridge giảm nhẹ sai số dự báo điểm trên tập bình thường, đồng thời khoảng rộng hơn sau hiệu chỉnh cho thời điểm cảnh báo bằng hoặc muộn hơn cách bù hằng số. Trong cùng trạm ảo, bộ nối xi lanh cho thấy trường hợp dùng tốc độ đã biết có thể cảnh báo sớm hơn khoảng cố định. Kết quả ủng hộ việc đánh giá dự báo thông qua ảnh hưởng của nó đến quyết định và báo cáo tỷ lệ quan sát đủ căn cứ để ra quyết định. Hiệu năng ngoài hiện trường và khả năng tự tái cấu hình còn để ngỏ.

@@ -1,0 +1,16 @@
+\begin{table}[t]
+\caption{Dự báo thời điểm cạnh tín hiệu quang được lấy mẫu: tập kiểm thử bình thường tách riêng ($n=9$) và điều kiện thay đổi ($n=4$). MAE tính bằng ms trong mô phỏng.}
+\label{tab:eta-ml}
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Phương pháp & MAE bình thường & MAE khi thay đổi\\
+\midrule
+Động học theo lệnh danh định & 105,7 & 330,0\\
+Động học theo xung đầu & 98,5 & 83,3\\
+Xung và bù hằng số & 18,1 & 28,5\\
+Xung và phần dư Ridge & 15,4 & 38,3\\
+\bottomrule
+\end{tabular}
+\par\smallskip\footnotesize Đối chứng bù hằng số được thêm sau phép thử ban đầu. Giá trị bù chỉ tính từ tập huấn luyện.
+\end{table}

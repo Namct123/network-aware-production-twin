@@ -1,0 +1,73 @@
+\documentclass[a4paper]{llncs}
+\usepackage[T5]{fontenc}
+\usepackage{lmodern}
+\usepackage[vietnamese]{babel}
+\usepackage{url}
+\begin{document}
+\renewcommand{\abstractname}{Tóm tắt.}
+\renewcommand{\keywordname}{\textbf{Từ khóa:}}
+\renewcommand{\refname}{Tài liệu tham khảo}
+\title{Khung bản sao số dự báo có xét điều kiện mạng để giám sát sản xuất theo sự kiện}
+\titlerunning{Giám sát sản xuất bằng dự báo có xét điều kiện mạng}
+\author{\mbox{}}
+\authorrunning{}
+\institute{\mbox{}}
+\maketitle
+
+\begin{abstract}
+Tín hiệu cảm biến không đầy đủ và độ trễ truyền thông gây khó khăn cho việc giám sát sản xuất. Nghiên cứu mô phỏng đánh giá một khung bản sao số tách việc dự báo sự kiện, kiểm tra điều kiện sử dụng dữ liệu và diễn giải bất thường, đồng thời xét tuổi dữ liệu. Bộ dự báo riêng cho từng công đoạn cung cấp một khoảng thời gian dự kiến cho lõi đối chiếu sự kiện nhị phân dùng chung. Độ mới của dữ liệu, lịch sử chuyển mức và phạm vi hiệu chỉnh quyết định khi nào có thể đưa ra nhận định. Bộ giám sát phân biệt trường hợp thiếu căn cứ với trường hợp tiến độ lệch dự kiến. Các phép thử dùng một trạm ảo MuJoCo. So sánh ban đầu cho thấy hiệu chỉnh phần dư bằng mô hình học giảm nhẹ sai số dự báo thời điểm đến so với bù hằng số. Cảnh báo xuất hiện cùng lúc hoặc muộn hơn. Một phép thử khác xác định trước 12 điều kiện vận hành. Từ 36 bản ghi, nhóm thực hiện 720 lượt phát lại đối chứng, thay đổi mốc thời gian dùng để so sánh, cách áp dụng giới hạn tuổi và kịch bản truyền dữ liệu. Với độ trễ 80~ms, trong cùng sáu bản ghi bình thường đủ điều kiện, dùng thời gian nguồn gây hai báo nhầm và dùng thời gian nhận gây năm báo nhầm. Sáu bản ghi bình thường còn lại thiếu xung đầy đủ ở cảm biến đầu. Ngay cả khi truyền tức thời, hai báo nhầm vẫn vượt mục tiêu đặt trước là không có báo nhầm, cho thấy hiệu chỉnh cũ chưa phù hợp với các điều kiện mới. Ở mức trễ 120~ms, toàn bộ đầu vào vượt giới hạn tuổi. Khi bật giới hạn này, độ trễ biến thiên tổng hợp cũng làm mất toàn bộ dự báo dùng được. Bộ nối giám sát cuối hành trình xi lanh dùng lại cùng lõi trong trạm ảo. Khoảng dự báo theo tốc độ đặt cảnh báo sớm hơn 60--260~ms trên tám đoạn có lỗi so với khoảng cố định hiệu chỉnh từ cùng dữ liệu. Cả hai phương pháp đều không phát cảnh báo trong bốn đoạn bình thường. Các lỗi khác nhau trên băng tải có thể tạo cùng quan sát, nên chưa thể xác định duy nhất nguyên nhân. Kết quả cho thấy cần đánh giá riêng chất lượng dự báo, khả năng quan sát và căn cứ phát cảnh báo. Việc chuyển phương pháp sang máy khác, độ chính xác chẩn đoán trên thiết bị thật, khả năng phục hồi sản xuất và tự tái cấu hình PLC vẫn cần được kiểm chứng.
+\keywords{Bản sao số dự báo \and Giám sát theo sự kiện \and Độ mới của dữ liệu \and Quan sát không đầy đủ \and Học phần dư}
+\end{abstract}
+
+\section{Giới thiệu}
+Tiến độ của hệ thống sản xuất không gian mạng--vật lý thường được ghi nhận qua các sự kiện rời rạc, chẳng hạn phôi đi qua cảm biến, cơ cấu chấp hành tới cuối hành trình hoặc trục báo đã tới vị trí. Để đánh giá tiến độ, bộ giám sát cần biết sự kiện nào đang được chờ và dữ liệu được ghi tại thời điểm nào. Các nghiên cứu về bản sao số phân biệt việc biểu diễn hệ thống bằng mô hình với mức tích hợp thực tế giữa hệ vật lý và hệ số~\cite{Kritzinger2018}. Các nghiên cứu trong sản xuất cũng mô tả vai trò của cảm biến, thu thập dữ liệu và dịch vụ sử dụng dữ liệu đó~\cite{Negri2017,Uhlemann2017,Cimino2019}. Jones và cộng sự~\cite{Jones2020} xác định trạng thái, kết nối và nhịp cập nhật giữa hai hệ là các đặc trưng của bản sao số. Vì vậy, phương pháp giám sát cần xét dữ liệu quan sát có sẵn đến đâu và phân biệt dữ liệu đo với trạng thái do mô phỏng sinh ra.
+
+Độ trễ truyền thông và mất gói đã được nghiên cứu trong lĩnh vực điều khiển qua mạng~\cite{Hespanha2007}. Tuổi thông tin là một cách mô tả độ mới của dữ liệu theo thời gian~\cite{Yates2021}. Các tổng quan về bản sao số đề cập cả mô hình vật lý lẫn mô hình học từ dữ liệu~\cite{Rasheed2020,Fuller2020}. Khi dùng dự báo để ra quyết định, cần đánh giá cả mức phù hợp của mô hình với quyết định đó, bên cạnh độ chi tiết của mô hình và sai số dự báo. Shao và cộng sự~\cite{Shao2023} xem xét vai trò của xác minh, kiểm chứng và đánh giá độ bất định đối với độ tin cậy của bản sao số trong sản xuất. Lu và cộng sự~\cite{Lu2024} khảo sát cách các vấn đề chất lượng lan truyền trong quá trình phát triển bản sao số. Những công trình này tạo cơ sở để đánh giá dữ liệu và mô hình mà bộ giám sát sử dụng. Ngưỡng của bệ thử trong bài được đánh giá riêng.
+
+Các nghiên cứu trước đã dùng bản sao số để tạo dữ liệu học phục vụ chẩn đoán lỗi sản xuất~\cite{Ademujimi2022} và đánh giá khả năng tái cấu hình dây chuyền khi có nhiễu~\cite{Fu2025}. Bài báo tập trung vào một câu hỏi hẹp hơn. \emph{Khi quan sát không đầy đủ, trong điều kiện nào khoảng thời gian dự báo cho phép đưa ra một nhận định có thể giải thích về tiến độ lệch dự kiến, và hiệu chỉnh phần dư bằng mô hình học có cải thiện nhận định đó so với cách bù đơn giản hay không?} Nghiên cứu đánh giá riêng sai số dự báo, thời điểm cảnh báo, khả năng quan sát và khả năng quy nguyên nhân. Khi vắng một lần chuyển mức, có thể vẫn còn nhiều nguyên nhân vật lý phù hợp với dữ liệu.
+
+Bài báo đề xuất giao diện giám sát theo khoảng thời gian sự kiện với các điều kiện sử dụng dữ liệu tường minh. Một bộ nối riêng cho từng công đoạn cung cấp dự báo cho lõi đối chiếu sự kiện nhị phân dùng chung. Phép so sánh trong môi trường ảo dùng cùng điều kiện để đánh giá bộ dự báo theo xung quang, cách bù bằng phần dư trung bình trên tập học và hiệu chỉnh phần dư bằng Ridge. Khung có thể mô tả các sự kiện nhị phân khác nếu thời điểm xuất hiện có thể dự báo. Đánh giá trong bài giới hạn ở vận chuyển bằng băng tải và cuối hành trình xi lanh trong cùng một trạm ảo. Nghiên cứu tình huống trong mô phỏng đánh giá kiến trúc qua sai số dự báo điểm, điều kiện sử dụng bằng chứng và quyết định cảnh báo. Kiểm chứng trên máy thật và khả năng tự phục hồi sản xuất còn để ngỏ.
+
+\begin{thebibliography}{14}
+\bibitem{Ademujimi2022}
+Ademujimi, T., Prabhu, V.: Digital twin for training Bayesian networks for fault diagnostics of manufacturing systems. Sensors \textbf{22}(4), 1430 (2022). \doi{10.3390/s22041430}
+
+\bibitem{Cimino2019}
+Cimino, C., Negri, E., Fumagalli, L.: Review of digital twin applications in manufacturing. Computers in Industry \textbf{113}, 103130 (2019). \doi{10.1016/j.compind.2019.103130}
+
+\bibitem{Fu2025}
+Fu, B., Bi, M., Umeda, S., et al.: Digital twin-based smart manufacturing: Dynamic line reconfiguration for disturbance handling. IEEE Transactions on Automation Science and Engineering \textbf{22}, 14892--14905 (2025). \doi{10.1109/TASE.2025.3563320}
+
+\bibitem{Fuller2020}
+Fuller, A., Fan, Z., Day, C., Barlow, C.: Digital Twin: Enabling Technologies, Challenges and Open Research. IEEE Access \textbf{8}, 108952--108971 (2020). \doi{10.1109/ACCESS.2020.2998358}
+
+\bibitem{Hespanha2007}
+Hespanha, J.P., Naghshtabrizi, P., Xu, Y.: A survey of recent results in networked control systems. Proceedings of the IEEE \textbf{95}(1), 138--162 (2007). \doi{10.1109/JPROC.2006.887288}
+
+\bibitem{Jones2020}
+Jones, D., Snider, C., Nassehi, A., Yon, J., Hicks, B.: Characterising the Digital Twin: A systematic literature review. CIRP Journal of Manufacturing Science and Technology \textbf{29}, 36--52 (2020). \doi{10.1016/j.cirpj.2020.02.002}
+
+\bibitem{Kritzinger2018}
+Kritzinger, W., Karner, M., Traar, G., Henjes, J., Sihn, W.: Digital Twin in manufacturing: A categorical literature review and classification. IFAC-PapersOnLine \textbf{51}(11), 1016--1022 (2018). \doi{10.1016/j.ifacol.2018.08.474}
+
+\bibitem{Negri2017}
+Negri, E., Fumagalli, L., Macchi, M.: A Review of the Roles of Digital Twin in CPS-based Production Systems. Procedia Manufacturing \textbf{11}, 939--948 (2017). \doi{10.1016/j.promfg.2017.07.198}
+
+\bibitem{Rasheed2020}
+Rasheed, A., San, O., Kvamsdal, T.: Digital Twin: Values, Challenges and Enablers From a Modeling Perspective. IEEE Access \textbf{8}, 21980--22012 (2020). \doi{10.1109/ACCESS.2020.2970143}
+
+\bibitem{Todorov2012}
+Todorov, E., Erez, T., Tassa, Y.: MuJoCo: A physics engine for model-based control. In: 2012 IEEE/RSJ International Conference on Intelligent Robots and Systems, pp. 5026--5033. IEEE (2012). \doi{10.1109/IROS.2012.6386109}
+
+\bibitem{Uhlemann2017}
+Uhlemann, T.H.-J., Lehmann, C., Steinhilper, R.: The Digital Twin: Realizing the Cyber-Physical Production System for Industry 4.0. Procedia CIRP \textbf{61}, 335--340 (2017). \doi{10.1016/j.procir.2016.11.152}
+
+\bibitem{Yates2021}
+Yates, R.D., Sun, Y., Brown, D.R., III, Kaul, S.K., Modiano, E., Ulukus, S.: Age of information: An introduction and survey. IEEE Journal on Selected Areas in Communications \textbf{39}(5), 1183--1210 (2021). \doi{10.1109/JSAC.2021.3065072}
+\bibitem{Shao2023}
+Shao, G., Hightower, J., Schindel, W.: Credibility consideration for digital twins in manufacturing. Manufacturing Letters \textbf{35}, 24--28 (2023). \doi{10.1016/j.mfglet.2022.11.009}
+
+\bibitem{Lu2024}
+Lu, Y., Yang, Z., Li, S., Zhao, Y.F., Xie, J., Safdar, M., Ko, H.: An overarching quality evaluation framework for additive manufacturing digital twin. In: 2024 IEEE 20th International Conference on Automation Science and Engineering (CASE). IEEE (2024). \doi{10.1109/CASE59546.2024.10711607}
+\end{thebibliography}
+\end{document}

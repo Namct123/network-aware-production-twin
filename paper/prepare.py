@@ -83,17 +83,51 @@ def prepare():
     assert (a1['study']['recordings'],a1['study']['replays'])==(18,120)
     deltas=a1['scaled_earlier_ms_by_fault_segment']
     assert sorted(deltas.values())==[60,60,60,60,240,240,260,260]
+    # Pair both fault types by the cylinder condition; lengths are proportional to ms.
+    lines = [
+        r'\begin{figure}[tb]',
+        r'\centering\small',
+        r'\begin{tabular}{@{}cll@{}}',
+        r'\toprule',
+        r'Condition & Reduced rate & Suppressed endpoint\\',
+        r'\midrule',
+    ]
+    for condition in range(4):
+        bars = []
+        for fault in ('slow_motion', 'missing_endpoint'):
+            value = deltas[f'test_{condition}_{fault}']
+            bars.append(rf'\rule{{{value / 8:.1f}mm}}{{1.5mm}}\enspace {value}')
+        lines.append(f'{condition + 1} & ' + ' & '.join(bars) + r'\\')
+    lines.extend([
+        r'\bottomrule',
+        r'\end{tabular}',
+        r'\caption{A1 warning lead time (ms) of the rate-based window over the fixed',
+        r'window, paired by virtual test condition, with immediate delivery.',
+        r'Each bar is one fault segment. Positive values mean earlier warnings.}',
+        r'\label{fig:a1-paired}',
+        r'\end{figure}',
+    ])
+    (output/'a1_paired_figure.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
     abstract=(HERE/'title_abstract.tex').read_text(encoding='utf-8');body=(HERE/'body.tex').read_text(encoding='utf-8')
     words=re.search(re.escape(bs+'begin{abstract}')+'(.*?)'+re.escape(bs+'keywords'),abstract,re.S)[1].split()
     assert 150<=len(words)<=250,len(words)
-    physical=body.split(bs+'section{Physical Validation}')[1].split(bs+'section{Conclusion}')[0]
-    assert not re.search('[0-9]|'+re.escape(bs+'input'),physical.replace(bs+'vspace{8mm}',''))
+    assert bs+'section{Physical Validation}' not in body
+    assert bs+'subsection{Threats to Validity and Physical Deployment}' in body
+    jitter_path=HERE/'evidence/network_jitter_replay.json'
+    jitter=json.loads(jitter_path.read_text(encoding='utf-8'))
+    assert (jitter['recordings'],jitter['replays']) == (36,432)
+    groups=jitter['groups']
+    assert [(g['fifo'],g['age_gate']) for g in groups] == [(True,True),(True,False),(False,True),(False,False)]
+    keys_to_check=('samples','late_samples','out_of_order_samples','normal_usable','fault_usable','normal_findings','fault_findings')
+    assert [tuple(g[k] for k in keys_to_check) for g in groups] == [
+        (12204,2964,0,0,0,0,0), (12204,2964,0,18,36,6,36),
+        (12204,2232,3204,0,0,0,0), (12204,2232,3204,0,0,0,0)]
     assert bs+'author{'+bs+'mbox{}}' in abstract and bs+'institute{'+bs+'mbox{}}' in abstract
     keys={key for group in re.findall(re.escape(bs+'cite{')+'([^}]+)'+re.escape('}'),abstract+body) for key in group.split(',')}
     refs=set(re.findall(re.escape(bs+'bibitem{')+'([^}]+)'+re.escape('}'),(HERE/'references_list.tex').read_text(encoding='utf-8')))
-    assert keys==refs and len(refs)==14,(keys,refs)
+    assert keys==refs and len(refs)==15,(keys,refs)
     assert not {'SoftwareArtifact','MuJoCoRollout'}.intersection(refs)
-    literature_files=[HERE/'evidence'/n for n in ['literature_sources_20261103.json','literature_metadata_20261103.json','literature_scope_20261106.json']]
+    literature_files=[HERE/'evidence'/n for n in ['literature_sources_20261103.json','literature_metadata_20261103.json','literature_scope_20261106.json','notes.md']]
     literature=json.loads(literature_files[0].read_text(encoding='utf-8'))['sources']
     literature.update(json.loads(literature_files[2].read_text(encoding='utf-8'))['sources'])
     assert all(source['key'] in refs for source in literature.values())
@@ -108,8 +142,9 @@ def prepare():
              'E015':[pulse_audit_path,ROOT/'mujoco/audit_pulse_model.py',ROOT/'mujoco/test_eta_pulse_model.py',ROOT/'mujoco/eta_ml.py',ROOT/'research_scope.json'],
              'E016':[ROOT/'docker/evidence/candidate-20261106-contact-startup-v2.json',ROOT/'mujoco/study_contact_startup.py',ROOT/'mujoco/test_eta_contact_startup.py',ROOT/'mujoco/experiments/contact_startup_audit_20261106.json'],
              'E017':[startup_path,ROOT/'mujoco/eta_startup.py',ROOT/'mujoco/experiments/startup_eta_20261107.json'],
-             'E018':[a1_path,ROOT/'mujoco/cylinder_endpoint.py',ROOT/'mujoco/study_cylinder_endpoint.py',ROOT/'mujoco/experiments/a1_endpoint_20261116.json']}
-    manifest={'prepared_on':'2026-11-16','scope':'event_monitoring_focus_v1','status':'working_draft_human_verification_pending','physical_evidence':None,'author_approval':False,'historical_draft_commit':'7bbde4a',
+             'E018':[a1_path,ROOT/'mujoco/cylinder_endpoint.py',ROOT/'mujoco/study_cylinder_endpoint.py',ROOT/'mujoco/experiments/a1_endpoint_20261116.json'],
+             'E019':[clock_path,jitter_path,ROOT/'mujoco/study_network_jitter.py',ROOT/'mujoco/models/eta_monitor_v1.json']}
+    manifest={'prepared_on':'2026-11-19','scope':'event_monitoring_focus_v1','status':'working_draft_human_verification_pending','physical_evidence':None,'author_approval':False,'historical_draft_commit':'7bbde4a',
               'literature_sources':literature,'literature_records':[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in literature_files],
               'sources':{key:[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths] for key,paths in sources.items()}}
     (HERE/'evidence/source_manifest.json').write_text(json.dumps(manifest,indent=2)+chr(10),encoding='utf-8')
@@ -120,12 +155,16 @@ def prepare():
         for index,marker in enumerate(markers):
             block=content[marker.end():markers[index+1].start() if index+1<len(markers) else len(content)]
             claims.append({'claim_id':marker[1],'file':name,'evidence_ids':marker[2],'block_sha256':hashlib.sha256(' '.join(block.split()).encode()).hexdigest(),'human_verification':'pending'})
-    assert len(claims)==21
+    assert len(claims)==22
+    assert len({claim['claim_id'] for claim in claims}) == len(claims)
+    available_evidence = sources.keys() | literature.keys()
+    for claim in claims:
+        assert set(claim['evidence_ids'].split(',')) <= available_evidence, claim
     with (HERE/'evidence/claims.csv').open('w',newline='',encoding='utf-8') as f:
         w=csv.DictWriter(f,fieldnames=list(claims[0]));w.writeheader();w.writerows(claims)
     audit={'scope':'event_monitoring_focus_v1','abstract_words':len(words),'reference_count':len(refs),'citations':sorted(keys),'claims':len(claims),'physical_result_values':0,'authors_unfilled':True,
            'ml_segments':61,'monitoring_recordings':31,'monitoring_replays':465,'distinct_physical_case_studies':0,'distinct_virtual_case_studies':1,'operations_in_virtual_cell':2,'a1_endpoint_recordings':18,'a1_endpoint_replays':120,'cross_machine_validation':False,
-           'kernel_contract_tests_are_not_device_experiments':True,'runtime_source_allowlist_files':len(json.loads((ROOT/'research_scope.json').read_text())['runtime_files']),'network_ablation_recordings':36,'network_ablation_replays':720,'fresh_normal_finding_budget_met':False,'posthoc_sampling_audit':True,'posthoc_contact_recordings':48,'posthoc_contact_independent_validation':False,'sampling_bound_physical_guarantee':False,'human_verification':'pending','submission_ready':False}
+           'kernel_contract_tests_are_not_device_experiments':True,'runtime_source_allowlist_files':len(json.loads((ROOT/'research_scope.json').read_text())['runtime_files']),'network_ablation_recordings':36,'network_ablation_replays':720,'jitter_replays':432,'fresh_normal_finding_budget_met':False,'posthoc_sampling_audit':True,'posthoc_contact_recordings':48,'posthoc_contact_independent_validation':False,'sampling_bound_physical_guarantee':False,'human_verification':'pending','submission_ready':False}
     (HERE/'evidence/audit.json').write_text(json.dumps(audit,indent=2)+chr(10),encoding='utf-8')
     print(json.dumps(audit),flush=True);return audit
 

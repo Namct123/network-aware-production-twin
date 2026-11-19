@@ -1,5 +1,5 @@
 {
-  "prepared_on": "2026-11-16",
+  "prepared_on": "2026-11-19",
   "scope": "event_monitoring_focus_v1",
   "status": "working_draft_human_verification_pending",
   "physical_evidence": null,
@@ -51,6 +51,42 @@
       "locator": "Institutional abstract lines 8-23 and publisher article metadata",
       "scope": "Manufacturing services and production-control/MES integration. Historical review findings are not a current universal gap."
     },
+    "E101": {
+      "key": "Kritzinger2018",
+      "doi": "10.1016/j.ifacol.2018.08.474",
+      "url": "https://repositum.tuwien.at/handle/20.500.12708/176517",
+      "locator": "evidence/notes.md, historical public literature record E101"
+    },
+    "E102": {
+      "key": "Hespanha2007",
+      "doi": "10.1109/JPROC.2006.887288",
+      "url": "https://web.ece.ucsb.edu/~hespanha/published/ncs_v15p.pdf",
+      "locator": "evidence/notes.md, historical public literature record E102"
+    },
+    "E103": {
+      "key": "Yates2021",
+      "doi": "10.1109/JSAC.2021.3065072",
+      "url": "https://arxiv.org/abs/2007.08564",
+      "locator": "evidence/notes.md, historical public literature record E103"
+    },
+    "E104": {
+      "key": "Ademujimi2022",
+      "doi": "10.3390/s22041430",
+      "url": "https://pure.psu.edu/en/publications/digital-twin-for-training-bayesian-networks-for-fault-diagnostics/",
+      "locator": "evidence/notes.md, historical public literature record E104"
+    },
+    "E105": {
+      "key": "Fu2025",
+      "doi": "10.1109/TASE.2025.3563320",
+      "url": "https://arxiv.org/abs/2506.07332",
+      "locator": "evidence/notes.md, historical public literature record E105"
+    },
+    "E106": {
+      "key": "Todorov2012",
+      "doi": "10.1109/IROS.2012.6386109",
+      "url": "https://doi.org/10.1109/IROS.2012.6386109",
+      "locator": "evidence/notes.md, historical public literature record E106"
+    },
     "E114": {
       "key": "Shao2023",
       "doi": "10.1016/j.mfglet.2022.11.009",
@@ -65,6 +101,14 @@
       "url": "https://www.nist.gov/publications/overarching-quality-evaluation-framework-additive-manufacturing-digital-twin",
       "locator": "NIST author abstract lines124-128 and publication metadata lines129-161",
       "scope": "Tracking quality issues through digital-twin development objects; primary author abstract read, full text not verified."
+    },
+    "E116": {
+      "key": "RFC7679",
+      "doi": "10.17487/RFC7679",
+      "url": "https://www.rfc-editor.org/rfc/rfc7679.html",
+      "checked_on": "2026-11-19",
+      "locator": "Sections 2 and 3 (definition and clock-related error sources)",
+      "scope": "IP send/receive timing boundaries and clock uncertainty. Application sample age uses acquisition and decision timestamps."
     }
   },
   "literature_records": [
@@ -78,7 +122,11 @@
     },
     {
       "path": "paper/evidence/literature_scope_20261106.json",
-      "sha256": "8b3736b2b3cb3ee1498ec7d1ae71dd5cb968737def71a0acf03c8ca542ba7206"
+      "sha256": "e24df1515aebfed8488d920b4c1f095f6dfef7a3d969f9754250776fd244374b"
+    },
+    {
+      "path": "paper/evidence/notes.md",
+      "sha256": "19e10ddc93df70efad5cf091696503869848e0a8c571024a717f27dfeb6e951a"
     }
   ],
   "sources": {
@@ -230,6 +278,24 @@
       {
         "path": "mujoco/experiments/a1_endpoint_20261116.json",
         "sha256": "2250902b96bf1d65531ff96d5e6f1630ed4bfb2648a9cfbaa0f202c7bc658c4b"
+      }
+    ],
+    "E019": [
+      {
+        "path": "docker/evidence/candidate-20261106-network-clock.json",
+        "sha256": "de5ce6f1a92c7544454884ac7e3e97daace8dd0835e200aa82b94deb423ff0b6"
+      },
+      {
+        "path": "paper/evidence/network_jitter_replay.json",
+        "sha256": "4da5497757ccd295160ce4835612e6603455d54b6c59a6c7f63e28b162dc73ab"
+      },
+      {
+        "path": "mujoco/study_network_jitter.py",
+        "sha256": "9eaea40645d2cfbfccf2fae4365c5e05a52355f5caa737a95971630d4b18af7b"
+      },
+      {
+        "path": "mujoco/models/eta_monitor_v1.json",
+        "sha256": "5abaeaa151a157bb0534c5b4302beb1fcb26ec1e51e35a931fcc5c4be942c346"
       }
     ]
   }
