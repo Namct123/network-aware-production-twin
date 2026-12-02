@@ -1,10 +1,14 @@
 {
-  "prepared_on": "2026-11-19",
+  "byte_convention": "utf8_text_crlf_to_lf_preserve_all_other_bytes_v1",
   "scope": "event_monitoring_focus_v1",
-  "status": "working_draft_human_verification_pending",
+  "status": "checkout_source_audit_human_verification_pending",
   "physical_evidence": null,
   "author_approval": false,
-  "historical_draft_commit": "7bbde4a",
+  "historical_source_commit": "df58a9f657dd1ae30fbf193a2f8018b865fc8e65",
+  "historical_manifest": {
+    "path": "paper/evidence/source_manifest_20261119.json",
+    "sha256": "d94931886bc9e3aac39e4860a05812bee1de48e207a8373e7ebb4c625ec49107"
+  },
   "literature_sources": {
     "E108": {
       "key": "Negri2017",
@@ -118,7 +122,7 @@
     },
     {
       "path": "paper/evidence/literature_metadata_20261103.json",
-      "sha256": "034e32e5ffb86fc7b130322388568a1deda4dc457f5cf8ae17589fdd510fc017"
+      "sha256": "3e95d9e2701af97eef15aa2abb1dae1b7ed5929c8d44587ffc8583f6e7f17e01"
     },
     {
       "path": "paper/evidence/literature_scope_20261106.json",
@@ -126,32 +130,32 @@
     },
     {
       "path": "paper/evidence/notes.md",
-      "sha256": "19e10ddc93df70efad5cf091696503869848e0a8c571024a717f27dfeb6e951a"
+      "sha256": "441f4a3ad27f3c6715cf000df482edc7ccfa4dc6aed4e649e0fa7fd789caa4e4"
     }
   ],
   "sources": {
     "E003": [
       {
         "path": "mujoco/configs/reconfigurable_cell_20261030.json",
-        "sha256": "a875fecf1be13e913ea65c336b33d218573a680ad09a46007a8dbae52fd9f0b2"
+        "sha256": "8ab8f698ef71e2560beba63f6a16c7474a5fba767494c63af21c6200cb5644ab"
       }
     ],
     "E009": [
       {
         "path": "docker/evidence/candidate-20261106-eta-ml-v2.json",
-        "sha256": "48d4d299d20a1f8d62bd381e629efeccdf6f0d2718e9c0ec65c9c429f6a4f858"
+        "sha256": "c6daa2cfed097951653fafb2076f46599643dd39d02059160ed2812e5eb8b7bc"
       },
       {
         "path": "docker/evidence/candidate-20261106-eta-ml.json",
-        "sha256": "f101a1513ed70729a7a879285d3e0ae0fef7812afe28ad13f4645f6bddb5d40b"
+        "sha256": "106ed40e5f243543cf21fbcc2d865ca2bb813cba8e4c4fca0b8aee8014f8bc14"
       },
       {
         "path": "paper/evidence/eta_ml_recording_audit_20261106.json",
-        "sha256": "14947eb12d91671c1edbe0a6b17f6bb2baf8537258505f00c1d4f40272d6e7ff"
+        "sha256": "44b3a51660a55b18006e504457905bb6ce8594f58eda50b3b71beea613f88eff"
       },
       {
         "path": "mujoco/eta_ml.py",
-        "sha256": "9060b709530bcc06a1be6943ff58585656610e4808190702a920dbde46dce1ae"
+        "sha256": "22dce9f1b1189e1118fcf9765649bd0a50204e10257ae545abb7ec2c30e54ca4"
       },
       {
         "path": "mujoco/models/eta_residual_v1.json",
@@ -161,133 +165,133 @@
     "E012": [
       {
         "path": "docker/evidence/candidate-20261106-eta-monitor-v2.json",
-        "sha256": "cee75042a3fd70c008005232c48cb97f6c92cc39f8676d82fc144de6b41bd3ac"
+        "sha256": "c67fc79a83649679e9f9e0c4a4d6773f4d3038ccbf0da7713766ca6e2483ca66"
       },
       {
         "path": "mujoco/models/eta_monitor_v1.json",
-        "sha256": "5abaeaa151a157bb0534c5b4302beb1fcb26ec1e51e35a931fcc5c4be942c346"
+        "sha256": "acbf95ed7015b06c2bdd47aadee6fcd5f8e2a057abbd86786f8349c608b83feb"
       },
       {
         "path": "mujoco/experiments/eta_monitor_20261106.json",
-        "sha256": "5222e5b03b722d6f49d7fd765ce9806ba5193c0277f45fb49c5133de50b852b9"
+        "sha256": "f51d2b76c199bbfa2b9bbf675a9b18fcc93a6960c96f9e5640008102058d74fa"
       }
     ],
     "E013": [
       {
         "path": "docker/evidence/candidate-20261106-monitoring-focus.json",
-        "sha256": "0e70e1a39d7f62c28408c5ce13bf2d17c4ca5c064a0dec4f7d50606255b040be"
+        "sha256": "e2cfd1d240a11e06f866a6fb399687821b22b6bab0d0f8cfce34b6f976c3fc77"
       },
       {
         "path": "mujoco/event_window.py",
-        "sha256": "da9199da5b5cda39a1b947ff2b88219913409e43cce7df418d4b1bb87f921d2b"
+        "sha256": "3db99d3e144b2f60fd810be20fad600ffc733a170ad5916890fe85e5753b734c"
       },
       {
         "path": "mujoco/eta_monitor.py",
-        "sha256": "8465cb3a0cfcd5dbab3733d00b2d8f6a9f61b71bbd45dc272ea94115e423764a"
+        "sha256": "286f41a9b24da34a65cef2db990910f498f787184aab106edf40229b8332772c"
       },
       {
         "path": "mujoco/test_eta_event_window.py",
-        "sha256": "4df07eafaf81cdc5a3edb9126cf8c5ab1729195076795b5aa863e2b3fb4454c4"
+        "sha256": "d61e847248e81ded152894df7a794628b1651ec1809649be80b23e6240138721"
       }
     ],
     "E014": [
       {
         "path": "docker/evidence/candidate-20261106-network-clock.json",
-        "sha256": "de5ce6f1a92c7544454884ac7e3e97daace8dd0835e200aa82b94deb423ff0b6"
+        "sha256": "94989051e458e4412d353fd693a3321c70e0d5493cc74c91972c1f660648825e"
       },
       {
         "path": "paper/evidence/network_clock_initial_audit_20261106.json",
-        "sha256": "0b01a9a0f190d45bc1cd5ddccb30160d7886c26927bdc370210b611a1c4d59c7"
+        "sha256": "99370d02dfc0bf7a0110f44e9972411f375b9100ee30a3f055b58a4e6064fe88"
       },
       {
         "path": "mujoco/study_network_clock.py",
-        "sha256": "df5d3fdafaa118ab461ef3f6894cf70c8dab19be89ab625bc0491ce27a494380"
+        "sha256": "7b91043fc2bd8b1b13f3a6fcd81bff6532bfd2be6c77786cbbcf4f91bb67a98c"
       },
       {
         "path": "mujoco/experiments/network_clock_ablation_20261106.json",
-        "sha256": "f671afbe574bfd9e8e29fb53092173944d13a9d2adfbb7004d73bc8cd0a77c2c"
+        "sha256": "79d96ce3d002afd126cbf0e2359b3498cc7fe25f64eb99f4e66d407dc612bea1"
       }
     ],
     "E015": [
       {
         "path": "docker/evidence/candidate-20261106-pulse-model-audit.json",
-        "sha256": "8415fc5a5263c4fd25b3bb7a3e17cee3fa9d6aa86d741637b752eaff150e937c"
+        "sha256": "2d09479cf54353d5c19da9a5f6240d223b1c789870343472b7d92cf4f235d293"
       },
       {
         "path": "mujoco/audit_pulse_model.py",
-        "sha256": "7a5a58071879550ab537657d48ca7d01a866efcdc738d69d0213c2b6a27276b7"
+        "sha256": "d37e5fe65e82ac10e2756d819100d1b20222f5375b7e06d3f85ef317cbd5536f"
       },
       {
         "path": "mujoco/test_eta_pulse_model.py",
-        "sha256": "c7a5e9fde3bccb0c4892efb1cbdc1795b3b88dbbfb7dc50e2ed396421c37b15e"
+        "sha256": "ca6c6d78ed067f12d9c8e39be8096bb864a5fc722eb55213d8499965bdbf56b0"
       },
       {
         "path": "mujoco/eta_ml.py",
-        "sha256": "9060b709530bcc06a1be6943ff58585656610e4808190702a920dbde46dce1ae"
+        "sha256": "22dce9f1b1189e1118fcf9765649bd0a50204e10257ae545abb7ec2c30e54ca4"
       },
       {
         "path": "research_scope.json",
-        "sha256": "4905ad37ff543dac122ab3d203e8b136e46fa227d71de6ad0ecc71c8794d6a66"
+        "sha256": "6c01c0401fb9b6cee997c20526747cd29cd868093b8b877f744000464f32884b"
       }
     ],
     "E016": [
       {
         "path": "docker/evidence/candidate-20261106-contact-startup-v2.json",
-        "sha256": "8774159fd888b1cd7fc0f6fb64476875f84f7923f4ffc3011d95a7993d2016a2"
+        "sha256": "6417de888bd2991011139b76f5246fc04b36af524d031335995f51c75b1b937c"
       },
       {
         "path": "mujoco/study_contact_startup.py",
-        "sha256": "f4ad14b1b6e02badc5263ffc35e72eb0475b632c698ae5bd12c5f37c60724562"
+        "sha256": "a40bbe6951e6c471bc76625c00066c916c8105e9f9fe176423ff3b91e53f64ff"
       },
       {
         "path": "mujoco/test_eta_contact_startup.py",
-        "sha256": "9535716a4619e0ff09c84b964ec3515625d2c5f98760134ea5f870c5b73c6757"
+        "sha256": "5fe8f80b4b7ff65250367020fe4908b752fc27f215c7dcd51ffe1a009df5e854"
       },
       {
         "path": "mujoco/experiments/contact_startup_audit_20261106.json",
-        "sha256": "7c7a0b91fa10e06ea634920cb1465333acdf5a33a1e3aa8d721839196e4938bd"
+        "sha256": "11cae62b8186d7f89e98383424282c4c9ecdba1d6de0e9e8566c5463a301dacb"
       }
     ],
     "E017": [
       {
         "path": "docker/evidence/candidate-20261107-startup-eta.json",
-        "sha256": "55e76f81769caecee7ed5cba7c4229f40542143c550e15e96dc8c4e5790f7bea"
+        "sha256": "fb4b8debae1c0a0d9ff9d7194c09e4cb48a2c0ce0e7a8fda1a9e92106033b9aa"
       },
       {
         "path": "mujoco/eta_startup.py",
-        "sha256": "d6d0e81674b36d724dbe9ef78de37d6a30343fdadcb1caea3b75a6e834542fec"
+        "sha256": "c836e1c0cda826333909bab4c554cd2accda2b6d5dcdab958d732f75040b0b42"
       },
       {
         "path": "mujoco/experiments/startup_eta_20261107.json",
-        "sha256": "6ba8643201c24ae4bb17e232da22678ba2cea07890038e88c497f2162ecacc3a"
+        "sha256": "6b16803091ddff71be76c43b4a5e44d7c2740d1933b0d0f20de4fef7163abc1b"
       }
     ],
     "E018": [
       {
         "path": "docker/evidence/candidate-20261116-a1-endpoint.json",
-        "sha256": "21be1ffde71e6b73fbcbb112015ef9529942a91f9565fef60063f2c7a5070636"
+        "sha256": "eea8a84821cc5031b5d0d4bf4e04b5bbe05be46ae8341f78f6e412ce4f35031f"
       },
       {
         "path": "mujoco/cylinder_endpoint.py",
-        "sha256": "4cd810335e10315b69e72579a58d4a914d7cb019e3adb820081214015272d940"
+        "sha256": "497af5cfa27baa426b30a70917aa80e77509725101b957ee9d3d6651ef9f5052"
       },
       {
         "path": "mujoco/study_cylinder_endpoint.py",
-        "sha256": "d58e90e78eade3b35ae2f45da8a871222f61b66c6fbd14cd0a8727bb37bb0d0b"
+        "sha256": "68ef130efe5a9aac8134d15fcc785ed24faccf3cba62ec7b354f672ea1702211"
       },
       {
         "path": "mujoco/experiments/a1_endpoint_20261116.json",
-        "sha256": "2250902b96bf1d65531ff96d5e6f1630ed4bfb2648a9cfbaa0f202c7bc658c4b"
+        "sha256": "409bfcc5adc7295dee65162a29439c05f6131748e04cd690b3177423841692cb"
       }
     ],
     "E019": [
       {
         "path": "docker/evidence/candidate-20261106-network-clock.json",
-        "sha256": "de5ce6f1a92c7544454884ac7e3e97daace8dd0835e200aa82b94deb423ff0b6"
+        "sha256": "94989051e458e4412d353fd693a3321c70e0d5493cc74c91972c1f660648825e"
       },
       {
         "path": "paper/evidence/network_jitter_replay.json",
-        "sha256": "4da5497757ccd295160ce4835612e6603455d54b6c59a6c7f63e28b162dc73ab"
+        "sha256": "0c3def0186496041d1f534fadc85d7a961d56dc369975fc5184042de02bd0364"
       },
       {
         "path": "mujoco/study_network_jitter.py",
@@ -295,7 +299,7 @@
       },
       {
         "path": "mujoco/models/eta_monitor_v1.json",
-        "sha256": "5abaeaa151a157bb0534c5b4302beb1fcb26ec1e51e35a931fcc5c4be942c346"
+        "sha256": "acbf95ed7015b06c2bdd47aadee6fcd5f8e2a057abbd86786f8349c608b83feb"
       }
     ]
   }

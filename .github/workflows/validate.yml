@@ -12,6 +12,11 @@ jobs:
       IMAGE: production-twin-dt:candidate-ci-monitoring
     steps:
       - uses: actions/checkout@v7
+      - name: Verify manuscript source hashes and tables
+        run: |
+          python3 paper/prepare.py --verify-manifest
+          python3 paper/prepare.py
+          git diff --exit-code -- paper
       - name: Check delivery boundary and build focused candidate
         run: |
           python3 docker/test_delivery.py

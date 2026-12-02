@@ -1,0 +1,9 @@
+{
+  "id": "kiem-toan-byte-ban-thao",
+  "question": "Quy ước byte nào giải thích 38 hash lịch sử tại df58a9f?",
+  "hypothesis": "Byte Git, CRLF toàn tệp hoặc CRLF ở riêng dòng cuối giải thích được các hash lịch sử.",
+  "primary_metric": "Số tệp duy nhất khớp từng quy ước theo thứ tự kiểm tra và đối chiếu bốn trường hợp đặc biệt với biên nhận.",
+  "stage": "development",
+  "budget": {"max_jobs": 1, "max_lab_seconds": 15, "job_timeout_seconds": 15},
+  "dependencies": []
+}
