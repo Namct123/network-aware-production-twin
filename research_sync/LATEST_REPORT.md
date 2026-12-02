@@ -8,6 +8,14 @@ khi tuổi dữ liệu bị giới hạn ở 100 ms.
 Đã kiểm tra remote và commit của ASRH Core. Worktree hiện tại bắt đầu từ `origin/main`.
 Các thay đổi có sẵn vẫn ở worktree ban đầu.
 
-Hai mốc tiếp theo là kiểm toán manifest bản thảo và chạy so sánh cặp trên bản ghi
-MuJoCo bằng ASRH Core. Số liệu lịch sử trong bản thảo đang được đối chiếu.
+## Hồ sơ bản thảo
+
+Đã giải thích 38/38 hash. Bốn trường hợp đặc biệt dùng CRLF ở riêng dòng cuối,
+và hash của chúng khớp với kho lưu cục bộ cùng biên nhận chạy. Manifest hiện hành
+dùng UTF-8 và chuẩn hóa CRLF về LF. Hai lượt tạo mới trên checkout sạch
+`62fdc68eb87f7d49a5e55eaca7cf095076113379` sinh cùng SHA-256 và khớp manifest
+đã commit. Kiểm tra phát hiện chỉnh sửa nội dung cố ý và trả mã 1. Gói hồ sơ
+101 tệp và 3 bài kiểm tra đóng gói Docker đạt. [Chi tiết và sổ ASRH](MANIFEST_AUDIT.md)
+
+Mốc tiếp theo là tái tính 432 lượt lịch sử và chạy so sánh cặp trong mô phỏng.
 Quyết định nghiệm thu Docker và hợp nhất PR thuộc người dùng.

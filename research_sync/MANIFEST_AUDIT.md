@@ -43,3 +43,17 @@ Từ thư mục ASRH Core, chạy `python -m asrh freeze <ledger> <manifest_prot
 - SHA-256 kết quả `1f49c00ff70384dfd667aa2fab73f039aa177777eafce9845340fe851f1aca7c`
 - Đầu sổ `572c57b3c8472828d5b72847c33b00bc612a0d6127a9477766bc0cbc4dea14d5`
 - Lượt thành công, 7 lần tham chiếu artifact được xác minh.
+
+## Kiểm tra checkout sạch
+
+Commit `62fdc68eb87f7d49a5e55eaca7cf095076113379`. Chạy
+`python paper/prepare.py --verify-manifest`, hai lượt
+`python paper/prepare.py --refresh-manifest` và `python paper/prepare.py`.
+Cả hai lượt tạo manifest khớp byte với bản đã commit, SHA-256
+`a8b14d3e9552c5febc57d60c5ca9d16bcc35a9ee030830a3d9530eeb5d2fd93f`.
+Nối một dòng chú thích vào `mujoco/cylinder_endpoint.py` trong checkout kiểm
+tra, chạy xác minh và nhận mã 1 kèm đường dẫn tệp. Sau khi khôi phục byte,
+xác minh đạt và checkout sạch. Lệnh
+`python scripts/package_monitoring.py --output output/manifest-check.zip`
+kiểm tra hash trong gói 101 tệp. `python docker/test_delivery.py` đạt 3/3.
+Bước tạo bảng kiểm tra 22 đoạn có gắn mã bằng chứng và 15 tài liệu tham khảo.
