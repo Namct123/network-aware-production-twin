@@ -1,6 +1,6 @@
 # Trạng thái nghiên cứu ASRH
 
-Cập nhật 02/12/2026 lúc 08:56 (giờ Việt Nam).
+Cập nhật 02/12/2026 lúc 12:41 (giờ Việt Nam).
 
 | Mốc | Trạng thái |
 | --- | --- |
@@ -14,6 +14,7 @@ Cập nhật 02/12/2026 lúc 08:56 (giờ Việt Nam).
 | Docker lịch sử cạnh | `candidate-20261202-edge-history` đạt 3/3 kiểm tra và phát lại cùng kết quả ASRH khi tắt mạng. Chờ nghiệm thu. |
 | Tải mạng và đồng hồ | Giao thức khóa tại `4b7755d`. Mất cạnh ở 512 kbit/s và 2 Mbit/s cho 20/24 kết luận đúng với cả ba đồng hồ; mỗi đối chứng 0/24. Hai điểm lệch đồng hồ tại 384 kbit/s không đạt. |
 | Bàn giao vòng tải mạng | Hai ledger có cùng SHA-256, 191/191 kiểm thử WSL đạt, Docker `candidate-20261202-edge-transport` chạy lại khớp và chờ nghiệm thu. Kế hoạch xác nhận tập kín chờ duyệt. |
+| Bổ sung bằng chứng ATMAE | Đã khóa giao thức, kiểm toán mẫu số từ log lưu trữ, chạy phép thăm dò cùng tập hiệu chỉnh và tái lập bằng hai ledger. PDF và nguồn bản duyệt được giữ cục bộ. |
 
 ASRH Core được kiểm tra ở commit `f0f9aa99976c4f84319aca3b83795b437f00badf`.
 [Kiểm toán manifest và sổ bằng chứng](MANIFEST_AUDIT.md) · [Báo cáo phát lại](CONVEYOR_REPLAY.md) · [Thử lịch sử cạnh](EDGE_HISTORY.md)

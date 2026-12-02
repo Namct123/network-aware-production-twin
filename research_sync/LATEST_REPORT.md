@@ -1,5 +1,18 @@
 # Báo cáo tiếp quản ngày 02/12/2026
 
+## Bổ sung bằng chứng ATMAE
+
+Cập nhật lúc 12:41 giờ Việt Nam. Đã khóa
+[giao thức](atmae_evidence_protocol.json) ở `4cc43c9`. Lượt đầu thiếu mốc
+PS1 được lưu; [quy tắc mẫu số](atmae_evidence_amendment.md) được khóa ở
+`541d8a3` trước khi chạy lại. Hai lượt sau khớp SHA-256 và được kiểm tra
+từ sổ ASRH. Kiểm toán tách bảo đảm bao phủ biên, số đếm báo nhầm sau lọc,
+và mẫu số quyết định so với chấp hành trong MQTT.
+
+Bản duyệt 15 trang dùng mẫu Springer của hội nghị. PDF, LaTeX, kết quả
+chi tiết và log nguồn được giữ cục bộ. Chờ tác giả kiểm tra provenance
+còn thiếu của bảng lịch sử và duyệt bản thảo trước khi nộp.
+
 ## Tải mạng và sai lệch đồng hồ
 
 Cập nhật lúc 08:56 giờ Việt Nam. Giao thức khóa tại
