@@ -211,6 +211,6 @@ if __name__=='__main__':
     args=parser.parse_args()
     if args.verify_manifest:
         verify_manifest()
-        print('Đã đối chiếu SHA-256 của manifest hiện hành và tệp lịch sử.')
+        print(json.dumps({'sha256_verified': True}))
     else:
         prepare(refresh_manifest=args.refresh_manifest)
