@@ -1,0 +1,9 @@
+{
+  "id": "bang-tai-jitter-va-bo-dem",
+  "question": "Ở ngưỡng 100 ms, bộ đệm theo số thứ tự có khôi phục được cảnh báo và bằng chứng của bộ giám sát băng tải không?",
+  "hypothesis": "Gói đủ mới có thể khôi phục thứ tự lấy mẫu. Bộ đệm không thể khôi phục bằng chứng qua lỗ hổng đã quá hạn.",
+  "primary_metric": "Đối chiếu ghép cặp số cảnh báo, số lượt thiếu bằng chứng và số ETA dùng được; ghi độ trễ quyết định khi hai cách cùng cảnh báo.",
+  "stage": "exploratory",
+  "budget": {"max_jobs": 1, "max_lab_seconds": 90, "job_timeout_seconds": 90},
+  "dependencies": ["numpy==2.5.4"]
+}
