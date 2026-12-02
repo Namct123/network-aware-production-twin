@@ -44,6 +44,8 @@ Từ thư mục ASRH Core, chạy `python -m asrh freeze <ledger> <manifest_prot
 - Đầu sổ `572c57b3c8472828d5b72847c33b00bc612a0d6127a9477766bc0cbc4dea14d5`
 - Lượt thành công, 7 lần tham chiếu artifact được xác minh.
 
+[Biên nhận và đối chiếu của từng tệp](manifest_receipt.json)
+
 ## Kiểm tra checkout sạch
 
 Commit `62fdc68eb87f7d49a5e55eaca7cf095076113379`. Chạy

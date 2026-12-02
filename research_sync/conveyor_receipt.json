@@ -1,0 +1,264 @@
+{
+  "baseline_rows_verified": 432,
+  "changes": {
+    "drop": {
+      "alert_changed": 0,
+      "eta_available_changed": 0,
+      "insufficient_changed": 0,
+      "paired_alert_delta_ms": []
+    },
+    "fifo_jitter": {
+      "alert_changed": 0,
+      "eta_available_changed": 0,
+      "insufficient_changed": 0,
+      "paired_alert_delta_ms": []
+    },
+    "fresh_reorder": {
+      "alert_changed": 14,
+      "eta_available_changed": 18,
+      "insufficient_changed": 18,
+      "paired_alert_delta_ms": []
+    },
+    "ordered": {
+      "alert_changed": 0,
+      "eta_available_changed": 0,
+      "insufficient_changed": 0,
+      "paired_alert_delta_ms": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "reorder_jitter": {
+      "alert_changed": 0,
+      "eta_available_changed": 0,
+      "insufficient_changed": 0,
+      "paired_alert_delta_ms": []
+    },
+    "stale": {
+      "alert_changed": 0,
+      "eta_available_changed": 0,
+      "insufficient_changed": 0,
+      "paired_alert_delta_ms": []
+    }
+  },
+  "groups": {
+    "drop/arrival": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 36,
+      "no_eta": 36,
+      "normal_alerts": 0,
+      "obstructions": {},
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 36
+    },
+    "drop/bounded": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 36,
+      "no_eta": 36,
+      "normal_alerts": 0,
+      "obstructions": {
+        "gap_deadline": 36
+      },
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 36
+    },
+    "fifo_jitter/arrival": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 108,
+      "no_eta": 108,
+      "normal_alerts": 0,
+      "obstructions": {},
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 108
+    },
+    "fifo_jitter/bounded": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 108,
+      "no_eta": 108,
+      "normal_alerts": 0,
+      "obstructions": {
+        "stale_at_release": 108
+      },
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 108
+    },
+    "fresh_reorder/arrival": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 36,
+      "no_eta": 36,
+      "normal_alerts": 0,
+      "obstructions": {},
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 36
+    },
+    "fresh_reorder/bounded": {
+      "any_fallback": 0,
+      "eligible": 18,
+      "fault_alerts": 12,
+      "insufficient": 18,
+      "no_eta": 18,
+      "normal_alerts": 2,
+      "obstructions": {},
+      "pulse_fit": 18,
+      "recordings": 36,
+      "recordings_with_eta": 18,
+      "replays": 36
+    },
+    "ordered/arrival": {
+      "any_fallback": 0,
+      "eligible": 18,
+      "fault_alerts": 12,
+      "insufficient": 18,
+      "no_eta": 18,
+      "normal_alerts": 2,
+      "obstructions": {},
+      "pulse_fit": 18,
+      "recordings": 36,
+      "recordings_with_eta": 18,
+      "replays": 36
+    },
+    "ordered/bounded": {
+      "any_fallback": 0,
+      "eligible": 18,
+      "fault_alerts": 12,
+      "insufficient": 18,
+      "no_eta": 18,
+      "normal_alerts": 2,
+      "obstructions": {},
+      "pulse_fit": 18,
+      "recordings": 36,
+      "recordings_with_eta": 18,
+      "replays": 36
+    },
+    "reorder_jitter/arrival": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 108,
+      "no_eta": 108,
+      "normal_alerts": 0,
+      "obstructions": {},
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 108
+    },
+    "reorder_jitter/bounded": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 108,
+      "no_eta": 108,
+      "normal_alerts": 0,
+      "obstructions": {
+        "gap_deadline": 72,
+        "stale_at_release": 36
+      },
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 108
+    },
+    "stale/arrival": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 36,
+      "no_eta": 36,
+      "normal_alerts": 0,
+      "obstructions": {},
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 36
+    },
+    "stale/bounded": {
+      "any_fallback": 0,
+      "eligible": 0,
+      "fault_alerts": 0,
+      "insufficient": 36,
+      "no_eta": 36,
+      "normal_alerts": 0,
+      "obstructions": {
+        "gap_deadline": 36
+      },
+      "pulse_fit": 0,
+      "recordings": 36,
+      "recordings_with_eta": 0,
+      "replays": 36
+    }
+  },
+  "matched_pairs": 360,
+  "max_age_s": 0.1,
+  "provenance_sha256": {
+    "asrh_conveyor_design.json": "6a308ef91a728aa6d6eaf6227c5625b522f46ecfdb56080ed415975772e2d581",
+    "candidate-20261106-network-clock.json": "94989051e458e4412d353fd693a3321c70e0d5493cc74c91972c1f660648825e",
+    "manifest.json": "67a2ae3e0ee06f584f3fb9d19d9df4982fdd6f5916b661b8a1abb024b5ae34cf",
+    "network_jitter_replay.json": "0c3def0186496041d1f534fadc85d7a961d56dc369975fc5184042de02bd0364"
+  },
+  "recordings": 36,
+  "replays": 720,
+  "sample_period_s": 0.02,
+  "stage": "exploratory",
+  "virtual": true,
+  "result_sha256": "8077ef0b5e76dac16a6bb1674df5c907a328553987065787894a194ead3c6acf",
+  "trace_sha256": "7c5418d548b5ea31697f7956158647ca3e520cdc34f628207dda46da140b3833",
+  "ledgers": {
+    "primary": {
+      "audit": {
+        "artifact_references": 7,
+        "journal_head": "b6dba5f01d2c215aacafc0f6569155c9d66c08598d9b2f289c7472864fef33bb"
+      },
+      "frozen": {
+        "input": "798741136749faa06ef3d5af5283f3d8b52fed895b9ca252fb82cdf786249232",
+        "protocol": "3df106fc78394da6040d4ff43bca83fb60b234d83d1b4bafc81d01add9987c6b",
+        "source": "ae73ce57a3e6f68aa3a24e0cd6b6a25bed5667755f1364bd103939820a880d6a"
+      },
+      "status": "success"
+    },
+    "replay": {
+      "audit": {
+        "artifact_references": 7,
+        "journal_head": "f74cb6eb026ac7e8047e27907e2ca4a01c42b1a4561428ea7e2a56ec305f3a37"
+      },
+      "frozen": {
+        "input": "798741136749faa06ef3d5af5283f3d8b52fed895b9ca252fb82cdf786249232",
+        "protocol": "3df106fc78394da6040d4ff43bca83fb60b234d83d1b4bafc81d01add9987c6b",
+        "source": "ae73ce57a3e6f68aa3a24e0cd6b6a25bed5667755f1364bd103939820a880d6a"
+      },
+      "status": "success"
+    }
+  }
+}

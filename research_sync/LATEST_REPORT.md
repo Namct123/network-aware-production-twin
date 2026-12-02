@@ -1,6 +1,6 @@
 # Báo cáo tiếp quản ngày 02/12/2026
 
-Ghi lúc 08:07 giờ Việt Nam. Câu hỏi trước mắt là liệu checkout sạch có tái tạo được
+Cập nhật lúc 08:19 giờ Việt Nam. Câu hỏi là liệu checkout sạch có tái tạo được
 hồ sơ bằng chứng, và liệu bộ đệm nhận gói có giữ đủ bằng chứng cho bộ giám sát băng tải
 khi tuổi dữ liệu bị giới hạn ở 100 ms.
 
@@ -17,5 +17,22 @@ dùng UTF-8 và chuẩn hóa CRLF về LF. Hai lượt tạo mới trên checkou
 đã commit. Kiểm tra phát hiện chỉnh sửa nội dung cố ý và trả mã 1. Gói hồ sơ
 101 tệp và 3 bài kiểm tra đóng gói Docker đạt. [Chi tiết và sổ ASRH](MANIFEST_AUDIT.md)
 
-Mốc tiếp theo là tái tính 432 lượt lịch sử và chạy so sánh cặp trong mô phỏng.
-Quyết định nghiệm thu Docker và hợp nhất PR thuộc người dùng.
+## Giám sát băng tải
+
+Đã tái tính 432/432 lượt lịch sử từ 36 bản ghi. Khi bật cổng tuổi 100 ms,
+cả 216 lượt lịch sử thiếu ETA. Khi tắt cổng trong đối chiếu lịch sử, FIFO
+có 54/108 lượt đủ điều kiện, còn đảo thứ tự có 0/108.
+
+Ứng viên bộ đệm giữ ngưỡng 100 ms. Trong từng lịch jitter gốc, cả hai cách
+đều có 0/108 cảnh báo và 108/108 lượt thiếu bằng chứng. Trong lịch đảo thứ
+tự chỉ dùng gói đủ mới, bộ đệm khôi phục ETA ở 18/36 bản ghi, cảnh báo 12/24
+đoạn lỗi và báo nhầm 2/12 đoạn bình thường. Hai lịch làm mất hoặc quá tuổi
+gói tại cạnh xuống PS1 dẫn tới thiếu bằng chứng ở cả 36/36 lượt theo mỗi
+cách nhận. Hai lượt ASRH độc lập về thực thi cho cùng SHA-256 kết quả.
+[Báo cáo, hướng dẫn và trace](CONVEYOR_REPLAY.md)
+
+Bộ kiểm thử WSL đạt 185/185. Candidate Docker đạt 28/28 kiểm tra lõi và
+cho cùng nội dung khi chạy lại worker từ đầu vào đã khóa. Cả hai phép
+thử là thăm dò trên dữ liệu ảo. Bước xác nhận cần bản ghi mới và giao thức
+khóa trước. Candidate đang chờ nghiệm thu. Quyết định hợp nhất Draft PR
+thuộc người dùng.

@@ -17,6 +17,8 @@ jobs:
           python3 paper/prepare.py --verify-manifest
           python3 paper/prepare.py
           git diff --exit-code -- paper
+      - name: Check bounded receiver replay semantics
+        run: python3 -m unittest discover -s mujoco -p 'test_eta_asrh_conveyor_jitter.py'
       - name: Check delivery boundary and build focused candidate
         run: |
           python3 docker/test_delivery.py
