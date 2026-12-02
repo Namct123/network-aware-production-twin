@@ -1,5 +1,32 @@
 # Báo cáo tiếp quản ngày 02/12/2026
 
+## Tải mạng và sai lệch đồng hồ
+
+Cập nhật lúc 08:56 giờ Việt Nam. Giao thức khóa tại
+`4b7755d0daac3decdd2fb683a024caa271b65ead`, ứng viên giữ nguyên từ `66904bd`.
+Đã đối chiếu lại trace vòng trước và chạy lại đầu vào khóa trong Docker
+tắt mạng, cho cùng nội dung.
+
+**Quyết định theo tiêu chí chính: tiếp tục thăm dò với cấu hình hiện tại.**
+Khi mất mẫu cạnh xuống PS1, ở 512 kbit/s và 2 Mbit/s với tải nền giả lập
+128,4 kbit/s, ứng viên có 20/24 kết luận đúng trước hạn và mỗi đối chứng
+có 0/24. Kết quả giữ ở đồng hồ chung và hai cấu hình sai số tĩnh ±12 ms,
+lệch tốc độ tương đối ±120 ppm. Ở 384 kbit/s, đồng hồ chung có 13/24,
+còn hai dấu sai số đều không đạt. Dấu ước lượng thấp để 19 gói quá tuổi
+qua cổng và 10 cạnh quá tuổi được nhận; dấu ước lượng cao cho 0/24 kết
+luận đúng. Các mức tốc độ/sai số là điểm thử giả lập, chưa có số đo thực
+hoặc biên hoạt động liên tục. Có 4/8 lượt bình thường báo nhầm ở mức chính,
+lặp lại từ hai bản ghi.
+
+Hai lượt ASRH khớp SHA-256
+`d12215530713d83abc78a7ffb3d11f512e459150d38bf5fa56f8d7fa41b2003e`.
+Docker tắt mạng cho cùng nội dung, và kiểm thử WSL đạt 191/191.
+[Báo cáo, chỉ tiêu, trace và cách tái lập](EDGE_TRANSPORT.md) · [Biên nhận ASRH](edge_transport_receipt.json)
+
+Dừng vòng này tại [kế hoạch xác nhận tập kín](EDGE_TRANSPORT_CONFIRMATION_PLAN.md).
+Người dùng quyết định duyệt kế hoạch, nghiệm thu `candidate-20261202-edge-transport`
+và hợp nhất Draft PR.
+
 ## Lịch sử cạnh phía phát
 
 Cập nhật lúc 08:36 giờ Việt Nam. Đã kiểm tra lại manifest ở `789d3c4` và
