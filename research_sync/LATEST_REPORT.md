@@ -1,5 +1,9 @@
 # Báo cáo tiếp quản ngày 02/12/2026
 
+Mốc 08:31 giờ Việt Nam. Đã kiểm tra lại manifest ở `789d3c4` và xác nhận
+số liệu PR #1. Đã khóa thiết kế thử lịch sử cạnh PS1/PS2 phía phát với cổng
+100 ms, hai đối chứng và tập mô phỏng mới. [Giao thức](../mujoco/experiments/asrh_edge_history_protocol.json) · [Thiết kế](../mujoco/experiments/asrh_edge_history_design.json)
+
 Cập nhật lúc 08:20 giờ Việt Nam. Câu hỏi là liệu checkout sạch có tái tạo được
 hồ sơ bằng chứng, và liệu bộ đệm nhận gói có giữ đủ bằng chứng cho bộ giám sát băng tải
 khi tuổi dữ liệu bị giới hạn ở 100 ms.
