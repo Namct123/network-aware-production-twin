@@ -2,7 +2,7 @@
 
 Ngày 02/12/2026, giờ Việt Nam. Nguồn lịch sử ở commit
 `df58a9f657dd1ae30fbf193a2f8018b865fc8e65`. Giao thức và lịch đối chứng được
-khóa tại `cbc2314d7d41f50272b41b0f78c864521c020aec).
+khóa tại `cbc2314d7d41f50272b41b0f78c864521c020aec`.
 [Giao thức](../mujoco/experiments/asrh_conveyor_protocol.json) · [Thiết kế](../mujoco/experiments/asrh_conveyor_design.json)
 
 ## Tái tính 432 lượt lịch sử

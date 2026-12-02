@@ -27,6 +27,12 @@ jobs:
           chmod a+rwx output/docker
       - name: Check event kernel, predictors and evidence gates
         run: docker run --rm --network none --read-only "$IMAGE"
+      - name: Check source edge history replay in the candidate
+        run: |
+          docker run --rm --network none --read-only --entrypoint python \
+            -v "$PWD/mujoco/edge_history_replay.py:/app/mujoco/edge_history_replay.py:ro" \
+            -v "$PWD/mujoco/test_eta_asrh_edge_history.py:/app/mujoco/test_eta_asrh_edge_history.py:ro" \
+            "$IMAGE" -m unittest discover -s mujoco -p test_eta_asrh_edge_history.py
       - name: Reproduce normal segments and monitoring case study
         run: |
           docker run --rm --network none --read-only -v "$PWD/output/docker:/app/output" "$IMAGE" mujoco/study_eta_ml.py --output /app/output/ci_ml

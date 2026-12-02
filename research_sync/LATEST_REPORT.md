@@ -1,8 +1,30 @@
 # Báo cáo tiếp quản ngày 02/12/2026
 
-Mốc 08:31 giờ Việt Nam. Đã kiểm tra lại manifest ở `789d3c4` và xác nhận
-số liệu PR #1. Đã khóa thiết kế thử lịch sử cạnh PS1/PS2 phía phát với cổng
-100 ms, hai đối chứng và tập mô phỏng mới. [Giao thức](../mujoco/experiments/asrh_edge_history_protocol.json) · [Thiết kế](../mujoco/experiments/asrh_edge_history_design.json)
+## Lịch sử cạnh phía phát
+
+Cập nhật lúc 08:36 giờ Việt Nam. Đã kiểm tra lại manifest ở `789d3c4` và
+xác nhận số liệu PR #1. Thiết kế, cổng 100 ms và tiêu chí quyết định được
+khóa tại `efc8d2a107d495041c36a8ced344a43b02866c7a` trước khi chạy.
+
+**Quyết định: tiếp tục thăm dò.** Khi mất gói cạnh xuống trên 24 bản ghi
+ảo mới, lịch sử cạnh có 11/24 kết luận đúng trước hạn, so với 0/24 ở mỗi
+đối chứng. Mức tăng là 45,8 điểm phần trăm, đạt tiêu chí 15 điểm. Ứng
+viên có 8/16 cảnh báo ca lỗi và 1/8 báo nhầm, cùng ca báo nhầm với FIFO
+trên chính bản ghi đó. Hai tập có tổng cộng 120/120 lượt quá tuổi hoặc
+bắt đầu giữa xung bị từ chối. Phần lịch sử tăng tải nội dung JSON 17,3%
+trong lịch FIFO tập mới; phép thử giữ nguyên lịch giao khi gói lớn hơn.
+
+188 bài kiểm thử WSL và 3 bài thăm dò trong Docker candidate đạt. Hai
+ledger ASRH khớp SHA-256, và container tắt mạng cho cùng nội dung từ byte
+đầu vào đã khóa. [Báo cáo, bảng nguyên nhân, trace và lệnh chạy](EDGE_HISTORY.md) · [Biên nhận ASRH](edge_history_receipt.json)
+
+Người dùng quyết định hợp nhất PR và nghiệm thu
+`candidate-20261202-edge-history`. Trước khi mở vòng xác nhận, cần một cơ chế
+giữ tập kín mới và giao thức được duyệt. Nếu thử trên thiết bị, cần đo
+chất lượng lấy mẫu, đồng hồ và chi phí truyền thực tế trước khi dùng
+bằng chứng trong giám sát vận hành.
+
+## Các mốc trước
 
 Cập nhật lúc 08:20 giờ Việt Nam. Câu hỏi là liệu checkout sạch có tái tạo được
 hồ sơ bằng chứng, và liệu bộ đệm nhận gói có giữ đủ bằng chứng cho bộ giám sát băng tải
@@ -41,10 +63,3 @@ Bộ kiểm thử WSL đạt 185/185. Candidate Docker đạt 28/28 kiểm tra l
 cho cùng nội dung khi chạy lại worker từ đầu vào đã khóa. Cả hai phép
 thử là thăm dò trên dữ liệu ảo. Bước xác nhận cần bản ghi mới và giao thức
 khóa trước.
-
-## Xem xét trước khi hợp nhất
-
-Đối chiếu cách phân biệt mốc kiểm toán byte mới với biên nhận các lần chạy
-cũ. Nếu nghiệm thu candidate Docker, xác nhận đúng tag
-`candidate-20261202-asrh-replay` và image ID trong báo cáo phát lại.
-Quyết định hợp nhất Draft PR thuộc người dùng.
