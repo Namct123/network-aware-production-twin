@@ -1,0 +1,16 @@
+{
+  "source_commit": "effbc7513430042538b51d71804670abbed63180",
+  "asrh_core": "f0f9aa99976c4f84319aca3b83795b437f00badf",
+  "input_v2_sha256": "c0900bd979492b9eb98ed4e5c696f43509625be166d0fd5e3aaf7694b7449f89",
+  "seeds": {"pulse_cal": 61001, "edge_fit": 61002, "edge_cal": 61003, "pulse_test": 61004, "edge_test": 61005, "bootstrap": 61006},
+  "cohorts": {"pulse_cal": 60, "edge_fit": 20, "edge_cal": 20, "pulse_test": 52, "edge_test": 24},
+  "fixture": {"speed": [0.15, 0.19], "gain": [0.95, 1.05], "friction": [0.9, 1.1], "pulse_start_y": [-0.300, -0.277], "edge_start_y": [-0.241, -0.231], "command_distance_m": 0.55},
+  "conditions": ["none", "target_missing", "drive_stall"],
+  "alpha": [0.10, 0.05],
+  "pulse_prefixes": [10, 20, 40, 60],
+  "replays": "Mỗi điều kiện test cho cả ba tình trạng. Phát tức thời theo đồng hồ nguồn, cổng tuổi 100 ms, kiểm tra chất lượng và chuỗi, hai mẫu xác nhận. Giữ mô hình bù hằng công khai đã khóa ở pulse; nhánh bắt đầu cao dùng bias trung bình fit riêng, sau đó hiệu chỉnh bán kính trên nhóm khác. Đối chứng chính max và conformal 0,10 chạy cùng bản ghi và cùng neo. Phân vị thực nghiệm là thứ hạng ceil(n*(1-alpha)) dùng làm đối chiếu bổ sung.",
+  "duplicates": "Dùng hash nội dung cặp quan sát và lệnh chuẩn hóa cho bản ghi bình thường, lấy dòng đầu nếu trùng trong từng nhóm hiệu chỉnh. Test giữ tất cả lượt đã lên kế hoạch, báo trùng trong nhóm và dùng SHA cặp hoặc cụm nguồn cho bất định. Dừng để kiểm tra nếu cặp trùng qua tập fit/hiệu chỉnh/test; không lấy bù theo kết quả.",
+  "uncertainty": "Bảng 2x2 ghép theo bản ghi mới. Bootstrap percentile 95% trên cụm bản ghi nguồn, 10000 mẫu lặp, seed đã khóa, có điều kiện trên tập hiệu chỉnh cố định. Báo Wilson 95% cho tỷ lệ quan sát có điều kiện, chỉ dùng đơn vị chu kỳ, không kiểm định.",
+  "mqtt": "Đối chiếu SHA-256 tệp log gốc với biên nhận, chấm cặp nếu cả twin alert và local_matched_alert tồn tại. Tách tuổi lệnh và điểm chấp hành khỏi quyết định, giữ các ID ngoại lệ. Dữ liệu từ mô phỏng một host, không kết nối hệ thống thật.",
+  "limits": "V2 là đối chiếu lịch sử nếu thiếu dữ liệu từng chu kỳ. Tập mới là nghiên cứu thăm dò cùng bệ MuJoCo; hai nhãn lỗi có thể không phân biệt được. Không tự gán seed hoặc commit cho bộ conformal v2 chưa truy được."
+}
