@@ -12,6 +12,15 @@ và xi lanh A1. Phần thảo luận trình bày lộ trình đo và so sánh tr
 - [Hồ sơ bằng chứng](evidence) · [Nhật ký chỉnh sửa](PAPER_ORCHESTRA.md)
 
 Từ thư mục gốc, chuẩn bị bảng và kiểm tra số liệu với `python paper/prepare.py`.
+Dùng `python paper/prepare.py --verify-manifest` để chỉ kiểm tra SHA-256.
+Khi chủ động tạo mốc kiểm toán nguồn mới, chạy `python paper/prepare.py --refresh-manifest`
+và đưa diff của manifest vào cùng PR. Cách băm đọc văn bản UTF-8, quy đổi
+CRLF về LF và giữ nguyên mọi byte còn lại, kể cả BOM hoặc xuống dòng cuối.
+CR đơn lẻ bị từ chối. Mốc hiện hành mô tả byte nguồn trong checkout.
+Biên nhận thí nghiệm và
+[manifest lịch sử](evidence/source_manifest_20261119.json) lưu dấu vết của các
+lần chạy trước. Xem [kiểm toán nguồn](../research_sync/MANIFEST_AUDIT.md).
+
 Cần pdfLaTeX, lớp `llncs.cls` đã kèm theo và các gói LaTeX được khai báo trong
 tệp nguồn. Bản tiếng Việt dùng thêm font T5 và gói ngôn ngữ tiếng Việt.
 Chạy hai lượt biên dịch để cập nhật tham chiếu.

@@ -13,6 +13,9 @@ def package(output):
     names.update(['README.md','docker/build_image.py','scripts/package_monitoring.py','docs/pham_vi_bai_bao_20261106.md','docs/chay_goi_giam_sat.md','docs/TOM_TAT_DU_AN.md','docs/doi_chung_thoi_gian_20261106.md','docs/kiem_tra_mo_hinh_xung_20261106.md','docs/vai_tro_dt_plc_tu_dong_hoa_mang.md','docs/kiem_tra_tiep_xuc_khoi_dong_20261106.md','docs/loi_du_bao_khoi_dong_20261107.md','docs/du_bao_xi_lanh_a1_20261116.md','paper/README.md','paper/main.tex','paper/title_abstract.tex','paper/body.tex','paper/references_list.tex','paper/llncs.cls','paper/prepare.py','paper/export_pdf.py','paper/generated/eta_ml_table.tex','paper/generated/eta_monitor_table.tex','paper/generated/network_clock_table.tex','paper/generated/startup_eta_table.tex','reports/dt_cppps_manuscript_virtual.pdf'])
     names.update('paper/evidence/'+n for n in ['audit.json','claims.csv','source_manifest.json','pdf_qa.json','notes.md','literature_sources_20261103.json','literature_metadata_20261103.json','literature_scope_20261106.json','eta_ml_recording_audit_20261106.json','network_clock_initial_audit_20261106.json'])
     names.update('docker/evidence/'+n for n in ['candidate-20261106-eta-ml.json','candidate-20261106-eta-ml-v2.json','candidate-20261106-eta-monitor-v2.json','candidate-20261106-monitoring-focus.json','candidate-20261106-network-clock.json','candidate-20261106-pulse-model-audit.json','candidate-20261106-contact-startup.json','candidate-20261106-contact-startup-v2.json','candidate-20261107-startup-eta.json','candidate-20261116-a1-endpoint.json'])
+    names.update(['paper/evidence/source_manifest_20261119.json','paper/evidence/network_jitter_replay.json',
+                  'mujoco/study_network_jitter.py','research_sync/MANIFEST_AUDIT.md',
+                  'research_sync/STATUS.md','research_sync/LATEST_REPORT.md'])
     manifest={}
     for n in sorted(names):
         p=ROOT/n

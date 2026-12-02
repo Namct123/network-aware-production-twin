@@ -1,0 +1,9 @@
+{
+  "id": "atmae-bang-chung-bo-sung-v3",
+  "question": "Cùng predictor, chu kỳ hiệu chỉnh, neo và bộ giám sát, đổi max sang thứ hạng split conformal có tác động gì, và log MQTT xác nhận những mẫu số nào?",
+  "hypothesis": "Cùng tập hiệu chỉnh, bán kính conformal không rộng hơn max nên không mặc định hạ báo nhầm. Cặp thời gian MQTT dùng hai quyết định quan sát được, còn lệnh chấp nhận có cổng khác.",
+  "primary_metric": "Chênh lệch ghép cặp báo nhầm trên toàn bộ 52 bản ghi mới trong nhánh xung đầy đủ, conformal 0,10 trừ max.",
+  "stage": "exploratory",
+  "budget": {"max_jobs": 1, "max_lab_seconds": 180, "job_timeout_seconds": 180},
+  "dependencies": ["absl-py==2.5.1", "etils==1.14.0", "fsspec==2026.9.0", "glfw==2.11.0", "mujoco==3.16.0", "numpy==2.5.4", "PyOpenGL==3.1.10", "typing-extensions==4.16.0", "zipp==4.1.2"]
+}

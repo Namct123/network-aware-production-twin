@@ -40,6 +40,9 @@ trên mô phỏng**, trong khi tự tái cấu hình PLC là mục tiêu dài h�
 
 ## Tài liệu và mã nguồn
 
+- [Trạng thái nghiên cứu ASRH](research_sync/STATUS.md) ·
+  [Báo cáo mới nhất](research_sync/LATEST_REPORT.md)
+
 - [Bài báo tiếng Việt](reports/dt_cppps_manuscript_virtual_vi.pdf) ·
   [Bài báo tiếng Anh](reports/dt_cppps_manuscript_virtual.pdf) ·
   [Nguồn LaTeX và hồ sơ bằng chứng](paper/README.md)

@@ -1,0 +1,18 @@
+{
+  "base_commit": "789d3c4014ad8da2f851da95e0fad4a1a938a979",
+  "asrh_core": "f0f9aa99976c4f84319aca3b83795b437f00badf",
+  "environment": "WSL Ubuntu 24.04, Python 3.12.3, MuJoCo 3.16.0, NumPy 2.5.4, đồng hồ mô phỏng chung.",
+  "age_s": 0.1,
+  "ring_edges": 4,
+  "deadline_after_ps1_fall_s": 1.8,
+  "deadline_rule": "Cạnh xuống PS1 từ bản ghi nguồn chỉ dùng chấm. Hạn là cạnh xuống cộng 1,8 s, làm tròn lên từ 0,20 m chia cho tốc độ lệnh chậm nhất 0,135 m/s của hai tập, cộng khoảng 0,3 s cho quá trình và mạng. Đây là mốc chấm thăm dò, không phải thời hạn an toàn vận hành.",
+  "historical_seeds": [11, 23, 47],
+  "new_jitter_seeds": [59, 97, 131],
+  "new_fixtures": {"speeds_m_s": [0.15, 0.19], "gains": [0.96, 1.04], "start_y_m": [-0.26, -0.23], "friction": 1.03, "command_distance_m": 0.55, "faults": ["none", "target_missing", "drive_stall"]},
+  "controls": {"fifo_ms": 60, "fresh_reorder_ms": [90, 60], "expired_ms": 120, "duplicate_extra_ms": 5},
+  "schedules": "Lịch gốc FIFO và đảo thứ tự dùng hàm cũ và seed đã khóa. Đối chứng tách riêng dùng FIFO 60 ms, đảo 90/60 ms, bỏ đúng mẫu cạnh xuống, trì hoãn tất cả gói có mẫu nguồn từ cạnh xuống đến hết 100 ms sau cạnh bằng 120 ms, bắt đầu ở mẫu PS1 đầu tiên cao trong xung và gửi thêm đúng một bản sao gói cạnh xuống sau 5 ms. Chi phí mạng đo theo JSON UTF-8 không khoảng trắng. Mặc định lịch tới giống nhau ba chính sách, chưa mô phỏng băng thông hay chi phí tuần tự hóa.",
+  "receivers": "Đối chứng nhận theo thứ tự đến, bộ đệm PR #1 và ứng viên mới. Cùng cửa sổ bù hằng, điều kiện miền hiệu chỉnh và số xác nhận. Ứng viên nhận bộ đếm cạnh hai kênh và tối đa bốn cạnh gần đây do nguồn ghi sau khi lấy mẫu, không dựa vào nhãn. Mẫu đầu phiên là trạng thái ban đầu, không sinh cạnh. Gói và cạnh chưa từng nhận phải còn trong 100 ms lúc xử lý. Cạnh đã chấp nhận có thể lưu làm lịch sử. Thiếu ID, dữ liệu không tốt hoặc cạnh mới quá tuổi thì dừng ra quyết định. Chỉ dùng mốc nguồn mới tăng để xác nhận vắng cạnh và dùng thời điểm xử lý thực để chấm.",
+  "metrics": "Kết luận là cảnh báo ETA hoặc cạnh lên PS2 hợp lệ trong cửa sổ. Chấm kết luận đầu tiên: có cảnh báo với nhãn lỗi, hoặc có cạnh PS2 trong cửa sổ với nhãn bình thường. Tính đúng trước hạn trên tất cả chu kỳ; báo riêng đủ ETA, báo nhầm, phát hiện, từ chối, thời gian và chi phí. Nhãn, lịch tiêm lỗi và vị trí mô phỏng không được đưa vào bộ giám sát. Mỗi tổ hợp mới là một bản ghi ảo; các lịch và seed phát lại phụ thuộc.",
+  "decision": "Đạt để tiếp tục thăm dò nếu lịch mất gói trên tập mới tăng ít nhất 0,15 tỷ lệ kết luận đúng trước hạn so với từng đối chứng, không thêm báo nhầm so với FIFO 60 ms ghép trên cùng bản ghi cho chính ứng viên, và từ chối toàn bộ lượt quá tuổi hoặc bắt đầu giữa xung. Lịch mất gói là chỉ tiêu chính, lịch gốc và lịch khác là kiểm tra phụ. Dừng sau một lần đánh giá và một lần tái lập cùng đầu vào. Giữ kết quả âm, không chỉnh theo dữ liệu đã xem.",
+  "scope": "Chỉ phần mềm phát lại. 24 bản ghi MuJoCo mới theo lưới định trước, tách 36 bản ghi lịch sử. Hai loại lỗi là nhãn chấm cảnh báo chung, chưa đủ tín hiệu phân biệt nguyên nhân. Không suy rộng kết quả sang PLC thật hoặc đánh giá xác nhận."
+}

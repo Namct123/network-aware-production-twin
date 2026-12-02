@@ -1,0 +1,15 @@
+{
+  "base_commit": "df58a9f657dd1ae30fbf193a2f8018b865fc8e65",
+  "asrh_core": "f0f9aa99976c4f84319aca3b83795b437f00badf",
+  "recordings": 36,
+  "seeds": [11, 23, 47],
+  "max_age_s": 0.1,
+  "baseline": "Giữ nguyên phát theo thứ tự đến, bộ giám sát bù hằng, mốc nguồn, điều kiện liên tục và kiểm tra chất lượng. Tái tính cả bốn nhánh lịch sử và so từng dòng với biên nhận. Chỉ dùng đối chứng giữ ngưỡng 100 ms khi so ứng viên.",
+  "candidate": "Bộ đệm A1 ở pipeline phát lại. Chuyển tiếp theo số thứ tự, giữ thời điểm nguồn và nhận, kiểm tra tuổi khi xử lý. Hạn của mẫu thiếu bằng thời điểm nguồn dự kiến cộng 100 ms. Xử lý gói đến đúng hạn trước khi báo hết hạn. Dừng chu kỳ tại lỗ hổng quá hạn hoặc mẫu quá tuổi và ghi trace.",
+  "historical_schedules": "FIFO và đảo thứ tự từ study_network_jitter.schedule, ba seed trên mỗi bản ghi. Không lọc bản ghi.",
+  "controls_ms": {"ordered": 60, "fresh_reorder": [90, 60], "stale": 120},
+  "controls": "Trên mỗi bản ghi, thử trễ đều 60 ms, đảo thứ tự hoàn toàn dưới 100 ms với 90/60 ms xen kẽ, và hai lịch từ 60 ms trong đó gói tại cạnh xuống PS1 bị mất hoặc đến sau 120 ms. Chỉ bộ tạo lịch đọc vị trí cạnh để chèn lỗi, bộ giám sát nhận gói theo thời điểm được giao.",
+  "metrics": "Số bản ghi và lượt phát lại riêng. Đủ điều kiện nếu có ít nhất một mẫu eta_constant. Thiếu bằng chứng nếu không có cảnh báo ETA và không có cạnh lên đích hợp lệ trong cửa sổ ETA. So cảnh báo ở đoạn bình thường và đoạn lỗi riêng. Tính cả thời gian đệm vào thời điểm quyết định. Chỉ ghi chênh lệch thời điểm trên cặp cùng cảnh báo.",
+  "stop": "Một lượt cho mỗi ledger, chạy lại cùng đầu vào trong ledger mới để đối chiếu hash. Nếu lịch gốc không cải thiện đủ điều kiện, lưu kết quả âm và trở ngại; không chỉnh ngưỡng hoặc thử lại tham số theo kết quả. Phép xác nhận sau này cần giao thức khóa trước và bản ghi mới.",
+  "scope": "Thăm dò hồi cứu trên bản ghi MuJoCo, lịch truyền tổng hợp và đồng hồ chung. Không tác động PLC và không suy rộng tỷ lệ ngoài hiện trường."
+}

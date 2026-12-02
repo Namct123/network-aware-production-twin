@@ -1,0 +1,9 @@
+{
+  "id": "lich-su-canh-nguon-v1",
+  "question": "Lịch sử cạnh do nguồn phát có tăng số chu kỳ kết luận đúng trước hạn khi mất mẫu cạnh PS1 mà vẫn giữ cổng tuổi 100 ms không?",
+  "hypothesis": "Bản sao cạnh còn đủ mới trong gói sau có thể khôi phục xung PS1. Lịch sử không đầy đủ hoặc cạnh mới nhận đã quá tuổi phải dẫn đến từ chối.",
+  "primary_metric": "Tỷ lệ kết luận đầu tiên đúng trước hạn trong toàn bộ chu kỳ mới ở lịch mất gói cạnh xuống, so cặp với hai đối chứng.",
+  "stage": "exploratory",
+  "budget": {"max_jobs": 1, "max_lab_seconds": 90, "job_timeout_seconds": 90},
+  "dependencies": ["absl-py==2.5.1", "etils==1.14.0", "fsspec==2026.9.0", "glfw==2.11.0", "mujoco==3.16.0", "numpy==2.5.4", "PyOpenGL==3.1.10", "typing-extensions==4.16.0", "zipp==4.1.2"]
+}

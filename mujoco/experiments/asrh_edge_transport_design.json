@@ -1,0 +1,27 @@
+{
+  "candidate_sha": "66904bdd5e2606ebfdb9a03e38372e7b8a635e87",
+  "prior_protocol_sha": "efc8d2a107d495041c36a8ced344a43b02866c7a",
+  "asrh_core": "f0f9aa99976c4f84319aca3b83795b437f00badf",
+  "environment": "WSL Ubuntu 24.04, Python 3.12.3, NumPy 2.5.4 và MuJoCo 3.16.0.",
+  "ring_edges": 4,
+  "age_s": 0.1,
+  "deadline_s": 1.8,
+  "new_fixtures": {"speeds_m_s": [0.155, 0.185], "gains": [0.97, 1.01], "start_y_m": [-0.28], "friction": 1.01, "command_distance_m": 0.55, "faults": ["none", "target_missing", "drive_stall"]},
+  "seeds": [173, 229],
+  "fixed_ms": {"fifo": 60, "reorder": [90, 60]},
+  "links_bps": {"light": 2000000, "near": 512000, "saturated": 384000},
+  "network": {"capacity_bytes": 3500, "overhead_bytes": 42, "propagation_ms": 30, "background_payload_bytes": 600, "background_period_ms": 40},
+  "clocks": {
+    "common": {"source_offset_ms": 0, "correction_ms": 0, "source_ppm": 0, "receiver_ppm": 0},
+    "accept_stale": {"source_offset_ms": 40, "correction_ms": 28, "source_ppm": 80, "receiver_ppm": -40},
+    "reject_fresh": {"source_offset_ms": 40, "correction_ms": 52, "source_ppm": -80, "receiver_ppm": 40}
+  },
+  "allocation": "12 bản ghi đánh giá ảo theo lưới cố định, tách các tốc độ và vị trí của vòng thiết kế. Ghép theo bản ghi, lịch và seed; không dùng seed làm đơn vị độc lập. Lịch đến cố định thử FIFO 60 ms có bỏ cạnh hoặc không, và đảo thứ tự 90/60 ms không bỏ cạnh. Lịch xếp hàng thử mọi mức đường truyền, hai seed và có/không bỏ cạnh. Mọi lịch chạy với ba mô hình đồng hồ.",
+  "network_rules": "Một đường truyền nối tiếp FIFO chung giữa lưu lượng quan sát và nền. Dung lượng tính cả gói đang truyền; bỏ gói mới khi đầy. Tốc độ truyền bằng tổng byte trên dây chia tốc độ đường truyền. Nền 600 byte tải mỗi 40 ms với pha ngẫu nhiên từ seed, tải nền bằng 128,4 kbit/s tính cả 42 byte overhead. Dùng 30 ms trễ lan truyền cố định. Tại cùng thời điểm, gói nền xếp trước. Lịch hàng đợi không đảo thứ tự. Lịch cố định có đảo thứ tự do độ trễ xen kẽ. Bỏ có chủ đích đúng mẫu cạnh xuống trước xếp hàng. Pha nền và tập mẫu nguồn giống nhau ở các chính sách.",
+  "serialization": "JSON UTF-8 gọn theo serializer vòng trước, kích thước đo sau khi chèn history hoặc pad. Đệm so kích thước từng gói với ứng viên và chạy bộ nhận trực tiếp. Dùng 42 byte overhead giả định cho mọi gói, kể cả nền; không suy rộng sang giao thức cụ thể. Thời gian xử lý cục bộ bằng không ngoài thời gian chờ trong bộ đệm và dung sai thứ tự số của mã cũ.",
+  "clock_rules": "Đồng hồ nguồn có offset và drift, đồng hồ nhận có drift riêng. Hiệu chỉnh dùng hằng số cố định đầu phiên, không hiệu chỉnh drift, để lại sai số tĩnh ±12 ms và sai lệch tốc độ ±120 ppm. Bộ nhận dùng tuổi ước lượng và giữ nguyên logic. Đồng hồ mô phỏng chỉ chấm tuổi thật và hạn 1,8 s. Đánh dấu vi phạm gói/cạnh được chấp nhận theo định nghĩa trong báo cáo và đếm chu kỳ có vi phạm. Không thử biến thể biên bất định.",
+  "thresholds": "Điều kiện chính: bỏ mẫu cạnh xuống, 512 kbit/s và từng dấu sai số. Một điểm thử đủ để tiếp tục thăm dò nếu lịch sử có lợi ít nhất 0,15 tỷ lệ kết luận đúng trước hạn so với từng đối chứng nhận, đệm và đệm byte, và không có gói hoặc cạnh quá tuổi thật được ứng viên tiếp nhận trong điều kiện đó. Dùng 0,15 và 1,8 s từ vòng trước; yêu cầu tuổi thật bằng 0 vi phạm để bảo toàn ý nghĩa của cổng 100 ms. Báo nhầm được ghi riêng, mẫu nhỏ không cho phép kết luận về tỷ lệ ngoài mô phỏng.",
+  "decision": "Nếu hai dấu sai số ở mức chính đều đạt, tiếp tục cấu hình hiện tại trên lưới đã thử. Nếu có ít nhất một điểm đạt nhưng không đạt cả mức chính, chỉ tiếp tục tại các điểm đạt. Nếu không điểm nào đạt, dừng ứng viên. Miền chỉ gồm các điểm đã thử, không nội suy. Dừng sau một lần đánh giá và một lần tái lập; không sửa ứng viên sau khi xem kết quả.",
+  "trace": "Lưu chỉ số và SHA-256 timeline theo mỗi lượt. Lưu timeline đầy đủ của bản ghi đầu tiên cho mọi cấu hình để kiểm tra gửi, vào FIFO, bắt đầu và kết thúc truyền, nhận, xử lý, tuổi thật và tuổi ước lượng.",
+  "scope": "Thăm dò mô phỏng; mức truyền, kích thước nền và sai số đồng hồ là giả định chưa có số đo thực. Không truy cập PLC."
+}

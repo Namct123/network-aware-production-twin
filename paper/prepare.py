@@ -1,4 +1,5 @@
 """Build only focused monitoring tables and bind current manuscript claims to evidence."""
+import argparse
 import csv
 import hashlib
 import json
@@ -7,7 +8,35 @@ import re
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parent
 
-def prepare():
+MANIFEST = HERE / 'evidence/source_manifest.json'
+HISTORICAL = HERE / 'evidence/source_manifest_20261119.json'
+BYTE_CONVENTION = 'utf8_text_crlf_to_lf_preserve_all_other_bytes_v1'
+
+
+def source_record(path):
+    name = path.relative_to(ROOT).as_posix()
+    data = path.read_bytes().replace(b'\r\n', b'\n')
+    data.decode('utf-8')
+    if b'\r' in data:
+        raise ValueError(f'Ký tự CR đơn lẻ trong {name}')
+    return {'path': name, 'sha256': hashlib.sha256(data).hexdigest()}
+
+
+def verify_manifest():
+    manifest = json.loads(MANIFEST.read_bytes())
+    if manifest.get('byte_convention') != BYTE_CONVENTION:
+        raise ValueError('Quy ước byte của manifest không hợp lệ')
+    if manifest['historical_manifest'] != source_record(HISTORICAL):
+        raise ValueError('Hash không khớp: hồ sơ lịch sử')
+    records = [*manifest['literature_records'], *(row for group in manifest['sources'].values() for row in group)]
+    for row in records:
+        if source_record(ROOT / row['path']) != row:
+            raise ValueError(f"Hash không khớp: {row['path']}")
+
+
+def prepare(*, refresh_manifest=False):
+    if not refresh_manifest:
+        verify_manifest()
     output=HERE/'generated';output.mkdir(exist_ok=True)
     (HERE/'evidence').mkdir(exist_ok=True)
     ml_path=ROOT/'docker/evidence/candidate-20261106-eta-ml-v2.json'
@@ -22,12 +51,12 @@ def prepare():
         seen.update(pairs); distinct[split]=len(pairs)
     assert list(distinct.values())==[16,4,4,9,4]
     recording_audit=HERE/'evidence/eta_ml_recording_audit_20261106.json'
-    recording_audit.write_text(json.dumps({'unique_recording_pairs':distinct,'cross_split_recording_overlap':False,'basis':'SHA256 pairs of admitted observations and issued commands from training receipt; duplicates are not independent repetitions'},indent=2)+'\n',encoding='utf-8')
+    recording_audit.write_text(json.dumps({'unique_recording_pairs':distinct,'cross_split_recording_overlap':False,'basis':'SHA256 pairs of admitted observations and issued commands from training receipt; duplicates are not independent repetitions'},indent=2)+'\n',encoding='utf-8',newline='\n')
     lines=[r'\begin{table}[t]',r'\caption{Sampled optical-edge arrival-time prediction: held-out normal test ($n=9$) and shifted conditions ($n=4$). MAE in ms; not physical timing accuracy.}',r'\label{tab:eta-ml}',r'\centering\small',r'\begin{tabular}{lrr}',r'\toprule',r'Method & Test MAE & Shift MAE\\',r'\midrule']
     for key,label in [('nominal','Nominal command kinematics'),('pulse','Upstream pulse kinematics'),('constant_bias','Pulse plus train-mean bias'),('ml','Pulse plus Ridge residual')]:
         lines.append(f"{label} & {ml['splits']['test']['mae_ms'][key]:.1f} & {ml['splits']['shift']['mae_ms'][key]:.1f}"+r'\\')
     lines += [r'\bottomrule',r'\end{tabular}',r'\par\smallskip\footnotesize Constant-bias reference added after the initial pilot; its value uses training rows only.',r'\end{table}']
-    (output/'eta_ml_table.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8')
+    (output/'eta_ml_table.tex').write_text('\n'.join(lines)+'\n',encoding='utf-8',newline='\n')
     (HERE/'evidence/eta_ml_20261106.json').write_bytes(ml_path.read_bytes())
     monitor_path=ROOT/'docker/evidence/candidate-20261106-eta-monitor-v2.json'
     monitor_evidence=json.loads(monitor_path.read_text(encoding='utf-8'))
@@ -42,7 +71,7 @@ def prepare():
         da=sum(delayed[n]['alerts'] for n in ['test_target_missing','test_drive_stall'])
         lines.append(f"{label} & {monitor_evidence['monitor_settings']['radii_s'][key]*1000:.1f} & {immediate['test_none']['alerts']} & {fa} & {da}"+bs*2)
     lines += [bs+'bottomrule',bs+'end{tabular}',bs+'par'+bs+'smallskip'+bs+'footnotesize Two delayed pulse replays end before a late-edge confirmation window. Data rejection and engineering fallback are not credited as learned-model detections.',bs+'end{table}']
-    (output/'eta_monitor_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8')
+    (output/'eta_monitor_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8',newline='\n')
     (HERE/'evidence/eta_monitor_20261106.json').write_bytes(monitor_path.read_bytes())
 
     bs=chr(92)
@@ -57,7 +86,7 @@ def prepare():
         assert left['eligible_prediction_runs']==right['eligible_prediction_runs']
         lines.append(f"{delay} & {'On' if gate else 'Off'} & {left['findings']} & {right['findings']} & {left['eligible_prediction_runs']}"+bs*2)
     lines += [bs+'bottomrule',bs+'end{tabular}',bs+'par'+bs+'smallskip'+bs+'footnotesize Six recordings lack complete upstream pulses. The zero-finding target already fails without delay; zero eligible records under stale rejection is not healthy-process evidence.',bs+'end{table}']
-    (output/'network_clock_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8')
+    (output/'network_clock_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8',newline='\n')
     pulse_audit_path=ROOT/'docker/evidence/candidate-20261106-pulse-model-audit.json'
     pulse_audit=json.loads(pulse_audit_path.read_text(encoding='utf-8'))
     assert pulse_audit['checks']['old61_model_results_unchanged'] and pulse_audit['audit']['resolved_pulses']==6
@@ -77,7 +106,7 @@ def prepare():
         m=st['metrics'][n]
         lines.append(f"{label} & {m['mae_ms']:.1f} & {m['radius_ms']:.1f} & {m['covered']}/{m['n']}"+bs*2)
     lines += [bs+'bottomrule',bs+'end{tabular}',bs+'end{table}']
-    (output/'startup_eta_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8')
+    (output/'startup_eta_table.tex').write_text(chr(10).join(lines)+chr(10),encoding='utf-8',newline='\n')
     a1_path=ROOT/'docker/evidence/candidate-20261116-a1-endpoint.json'
     a1=json.loads(a1_path.read_text(encoding='utf-8'))
     assert (a1['study']['recordings'],a1['study']['replays'])==(18,120)
@@ -107,7 +136,7 @@ def prepare():
         r'\label{fig:a1-paired}',
         r'\end{figure}',
     ])
-    (output/'a1_paired_figure.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8')
+    (output/'a1_paired_figure.tex').write_text('\n'.join(lines) + '\n', encoding='utf-8',newline='\n')
     abstract=(HERE/'title_abstract.tex').read_text(encoding='utf-8');body=(HERE/'body.tex').read_text(encoding='utf-8')
     words=re.search(re.escape(bs+'begin{abstract}')+'(.*?)'+re.escape(bs+'keywords'),abstract,re.S)[1].split()
     assert 150<=len(words)<=250,len(words)
@@ -144,10 +173,16 @@ def prepare():
              'E017':[startup_path,ROOT/'mujoco/eta_startup.py',ROOT/'mujoco/experiments/startup_eta_20261107.json'],
              'E018':[a1_path,ROOT/'mujoco/cylinder_endpoint.py',ROOT/'mujoco/study_cylinder_endpoint.py',ROOT/'mujoco/experiments/a1_endpoint_20261116.json'],
              'E019':[clock_path,jitter_path,ROOT/'mujoco/study_network_jitter.py',ROOT/'mujoco/models/eta_monitor_v1.json']}
-    manifest={'prepared_on':'2026-11-19','scope':'event_monitoring_focus_v1','status':'working_draft_human_verification_pending','physical_evidence':None,'author_approval':False,'historical_draft_commit':'7bbde4a',
-              'literature_sources':literature,'literature_records':[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in literature_files],
-              'sources':{key:[{'path':p.relative_to(ROOT).as_posix(),'sha256':hashlib.sha256(p.read_bytes()).hexdigest()} for p in paths] for key,paths in sources.items()}}
-    (HERE/'evidence/source_manifest.json').write_text(json.dumps(manifest,indent=2)+chr(10),encoding='utf-8')
+    manifest={'byte_convention':BYTE_CONVENTION,'scope':'event_monitoring_focus_v1',
+              'status':'checkout_source_audit_human_verification_pending','physical_evidence':None,'author_approval':False,
+              'historical_source_commit':'df58a9f657dd1ae30fbf193a2f8018b865fc8e65',
+              'historical_manifest':source_record(HISTORICAL),
+              'literature_sources':literature,'literature_records':[source_record(p) for p in literature_files],
+              'sources':{key:[source_record(p) for p in paths] for key,paths in sources.items()}}
+    if refresh_manifest:
+        MANIFEST.write_text(json.dumps(manifest,indent=2)+'\n',encoding='utf-8',newline='\n')
+    elif manifest != json.loads(MANIFEST.read_bytes()):
+        raise ValueError('Nội dung manifest khác hồ sơ đã lưu')
     claims=[]
     pattern=re.escape('% [claim:')+'(C[0-9]+)'+re.escape('] [evidence:')+'([^]]+)'+re.escape(']')
     for name in ['title_abstract.tex','body.tex']:
@@ -161,11 +196,21 @@ def prepare():
     for claim in claims:
         assert set(claim['evidence_ids'].split(',')) <= available_evidence, claim
     with (HERE/'evidence/claims.csv').open('w',newline='',encoding='utf-8') as f:
-        w=csv.DictWriter(f,fieldnames=list(claims[0]));w.writeheader();w.writerows(claims)
+        w=csv.DictWriter(f,fieldnames=list(claims[0]),lineterminator='\n');w.writeheader();w.writerows(claims)
     audit={'scope':'event_monitoring_focus_v1','abstract_words':len(words),'reference_count':len(refs),'citations':sorted(keys),'claims':len(claims),'physical_result_values':0,'authors_unfilled':True,
            'ml_segments':61,'monitoring_recordings':31,'monitoring_replays':465,'distinct_physical_case_studies':0,'distinct_virtual_case_studies':1,'operations_in_virtual_cell':2,'a1_endpoint_recordings':18,'a1_endpoint_replays':120,'cross_machine_validation':False,
            'kernel_contract_tests_are_not_device_experiments':True,'runtime_source_allowlist_files':len(json.loads((ROOT/'research_scope.json').read_text())['runtime_files']),'network_ablation_recordings':36,'network_ablation_replays':720,'jitter_replays':432,'fresh_normal_finding_budget_met':False,'posthoc_sampling_audit':True,'posthoc_contact_recordings':48,'posthoc_contact_independent_validation':False,'sampling_bound_physical_guarantee':False,'human_verification':'pending','submission_ready':False}
-    (HERE/'evidence/audit.json').write_text(json.dumps(audit,indent=2)+chr(10),encoding='utf-8')
+    (HERE/'evidence/audit.json').write_text(json.dumps(audit,indent=2)+chr(10),encoding='utf-8',newline='\n')
     print(json.dumps(audit),flush=True);return audit
 
-if __name__=='__main__':prepare()
+if __name__=='__main__':
+    parser=argparse.ArgumentParser()
+    mode=parser.add_mutually_exclusive_group()
+    mode.add_argument('--verify-manifest',action='store_true')
+    mode.add_argument('--refresh-manifest',action='store_true')
+    args=parser.parse_args()
+    if args.verify_manifest:
+        verify_manifest()
+        print(json.dumps({'sha256_verified': True}))
+    else:
+        prepare(refresh_manifest=args.refresh_manifest)
