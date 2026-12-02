@@ -1,6 +1,6 @@
 # Báo cáo tiếp quản ngày 02/12/2026
 
-Cập nhật lúc 08:19 giờ Việt Nam. Câu hỏi là liệu checkout sạch có tái tạo được
+Cập nhật lúc 08:20 giờ Việt Nam. Câu hỏi là liệu checkout sạch có tái tạo được
 hồ sơ bằng chứng, và liệu bộ đệm nhận gói có giữ đủ bằng chứng cho bộ giám sát băng tải
 khi tuổi dữ liệu bị giới hạn ở 100 ms.
 
@@ -15,7 +15,9 @@ và hash của chúng khớp với kho lưu cục bộ cùng biên nhận chạy
 dùng UTF-8 và chuẩn hóa CRLF về LF. Hai lượt tạo mới trên checkout sạch
 `62fdc68eb87f7d49a5e55eaca7cf095076113379` sinh cùng SHA-256 và khớp manifest
 đã commit. Kiểm tra phát hiện chỉnh sửa nội dung cố ý và trả mã 1. Gói hồ sơ
-101 tệp và 3 bài kiểm tra đóng gói Docker đạt. [Chi tiết và sổ ASRH](MANIFEST_AUDIT.md)
+101 tệp và 3 bài kiểm tra đóng gói Docker đạt. Hai tệp LaTeX trong checkout
+sạch đều biên dịch qua hai lượt bằng pdfLaTeX, ra 15 trang tiếng Anh và
+16 trang tiếng Việt. [Chi tiết và sổ ASRH](MANIFEST_AUDIT.md)
 
 ## Giám sát băng tải
 
@@ -34,5 +36,11 @@ cách nhận. Hai lượt ASRH độc lập về thực thi cho cùng SHA-256 k�
 Bộ kiểm thử WSL đạt 185/185. Candidate Docker đạt 28/28 kiểm tra lõi và
 cho cùng nội dung khi chạy lại worker từ đầu vào đã khóa. Cả hai phép
 thử là thăm dò trên dữ liệu ảo. Bước xác nhận cần bản ghi mới và giao thức
-khóa trước. Candidate đang chờ nghiệm thu. Quyết định hợp nhất Draft PR
-thuộc người dùng.
+khóa trước.
+
+## Xem xét trước khi hợp nhất
+
+Đối chiếu cách phân biệt mốc kiểm toán byte mới với biên nhận các lần chạy
+cũ. Nếu nghiệm thu candidate Docker, xác nhận đúng tag
+`candidate-20261202-asrh-replay` và image ID trong báo cáo phát lại.
+Quyết định hợp nhất Draft PR thuộc người dùng.

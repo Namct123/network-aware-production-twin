@@ -1,6 +1,6 @@
 # Trạng thái nghiên cứu ASRH
 
-Cập nhật 02/12/2026 lúc 08:19 (giờ Việt Nam).
+Cập nhật 02/12/2026 lúc 08:20 (giờ Việt Nam).
 
 | Mốc | Trạng thái |
 | --- | --- |

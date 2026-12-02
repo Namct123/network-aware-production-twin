@@ -59,3 +59,10 @@ xác minh đạt và checkout sạch. Lệnh
 `python scripts/package_monitoring.py --output output/manifest-check.zip`
 kiểm tra hash trong gói 101 tệp. `python docker/test_delivery.py` đạt 3/3.
 Bước tạo bảng kiểm tra 22 đoạn có gắn mã bằng chứng và 15 tài liệu tham khảo.
+
+Tectonic ở chế độ chỉ dùng cache thiếu `aliascnt.sty`. Đã kiểm tra lại
+trong container tạm có TeX Live và chạy hai lượt
+`pdflatex -interaction=nonstopmode -halt-on-error` cho cả `main.tex` và
+`main_vi.tex`. Log của cả bốn lượt ghi đã xuất PDF. Tệp tiếng Anh có 15
+trang và tệp tiếng Việt có 16 trang. Các PDF kiểm tra được lưu ở thư mục
+đầu ra cục bộ.
