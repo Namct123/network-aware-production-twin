@@ -1,0 +1,9 @@
+{
+  "id": "lich-su-canh-tai-mang-dong-ho-v1",
+  "question": "Ở mức tải và sai số đồng hồ đã khóa, lịch sử cạnh còn tăng tỷ lệ kết luận đúng trước hạn mà giữ được giới hạn tuổi thật 100 ms không?",
+  "hypothesis": "Lợi ích ở lịch cố định có thể giảm do thời gian tuần tự hóa, hàng đợi hữu hạn hoặc sai số ước lượng tuổi.",
+  "primary_metric": "Tỷ lệ kết luận đầu tiên đúng trước hạn trên mọi bản ghi đánh giá khi bỏ mẫu cạnh xuống, FIFO 512 kbit/s và từng dấu sai số đồng hồ; ghép theo bản ghi và seed.",
+  "stage": "exploratory",
+  "budget": {"max_jobs": 1, "max_lab_seconds": 120, "job_timeout_seconds": 120},
+  "dependencies": ["absl-py==2.5.1", "etils==1.14.0", "fsspec==2026.9.0", "glfw==2.11.0", "mujoco==3.16.0", "numpy==2.5.4", "PyOpenGL==3.1.10", "typing-extensions==4.16.0", "zipp==4.1.2"]
+}
