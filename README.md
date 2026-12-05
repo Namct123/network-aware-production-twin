@@ -40,13 +40,6 @@ trên mô phỏng**, trong khi tự tái cấu hình PLC là mục tiêu dài h�
 
 ## Tài liệu và mã nguồn
 
-### Bản thử Ladder S7-1200
-
-- [Dự án TIA Portal V21 (.zap21)](plc/Factory_Ladder_S71200/Factory_Ladder_S71200.zap21) và [nguồn Ladder để xem diff](plc/Factory_Ladder_S71200/CodexSources/Factory_Ladder.s7dcl).
-- [Cầu nối OPC UA ↔ ROS 2 và hợp đồng tín hiệu](bridge/s71200_opcua_ros/README.md).
-
-Bản này đã biên dịch trong TIA Portal V21 với 0 lỗi, 0 cảnh báo. Chưa kiểm chứng chu trình PLC ↔ OPC UA ↔ ROS 2 ↔ MuJoCo hoặc phần cứng S7-1200. Các node ID OPC UA và tọa độ hiệu chuẩn còn để trống; xem hướng dẫn trước khi chạy. Đây là bản **candidate**, chưa được người dùng nghiệm thu hoặc đưa vào bản Docker đã chấp nhận.
-
 - [Bài báo tiếng Việt](reports/dt_cppps_manuscript_virtual_vi.pdf) ·
   [Bài báo tiếng Anh](reports/dt_cppps_manuscript_virtual.pdf) ·
   [Nguồn LaTeX và hồ sơ bằng chứng](paper/README.md)
