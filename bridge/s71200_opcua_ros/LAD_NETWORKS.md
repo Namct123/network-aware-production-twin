@@ -4,7 +4,7 @@
 
 - Dự án TIA cũ `PLC_Real_192_168_0_2_Backup_20261021.ap21` mở được nhưng **không có CPU hoặc block**. Không có Ladder cũ để tái sử dụng.
 - [Bản lưu TIA V21](../../plc/Factory_Ladder_S71200/Factory_Ladder_S71200.zap21) có CPU 1214C DC/DC/DC, mã 6ES7 214-1AG40-0XB0, firmware V4.7. Đây là cấu hình thử; phải đối chiếu mã CPU thực trước khi nạp.
-- `Factory_Ladder (FB1)` là block LAD gồm một network SCL xử lý trình tự và tám network LAD cho các ngõ ra. `DB_Factory_Ladder (DB1)` là instance; `Main (OB1)` gọi DB đó. TIA V21 biên dịch toàn PLC: **0 lỗi, 0 cảnh báo**.
+- `Factory_Ladder (FB1)` gồm một network SCL xử lý trình tự và tám network LAD cho các ngõ ra. `DB_Factory_Ladder (DB1)` là instance; `Main (OB1)` có network LAD gọi DB đó. TIA V21 biên dịch toàn PLC sau các sửa đổi: **0 lỗi, 0 cảnh báo**.
 - Nguồn có thể nhập lại: [Factory_Ladder.s7dcl](../../plc/Factory_Ladder_S71200/CodexSources/Factory_Ladder.s7dcl) và [Main.s7dcl](../../plc/Factory_Ladder_S71200/CodexSources/Main.s7dcl). Biên dịch không phải là thử chạy với mô hình hay PLC thực.
 
 ## Trình tự và liên động
@@ -13,7 +13,7 @@
 
 Khi đủ sáu ô, máy ngừng cấp phôi và đợi khay được thay: `TrayReady=TRUE` đồng thời cả sáu cảm biến ô đều FALSE. Sau đó tự chạy lượt sáu phôi tiếp theo nếu `Running` vẫn còn TRUE. Không xóa trạng thái ô bằng Reset PLC. Khi lỗi lúc còn giữ phôi, lệnh hút được duy trì; người vận hành phải xác nhận phục hồi trước khi Reset.
 
-`EmitRequest/EmitAck` là bắt tay mức, tránh mất xung một scan qua OPC UA. Mỗi lệnh vị trí tăng `MotionSeq`; chỉ nhận hoàn thành khi `MotionDoneSeq = MotionSeq` và `AxisAtTarget`. Cầu nối không được tự suy diễn hai tín hiệu này từ lệnh đặt. Cảm biến chiếm ô phải là quan sát của mô hình, không suy ra từ `TargetSlot`.
+`EmitRequest/EmitAck` là bắt tay mức. FB đợi Ack cũ về FALSE rồi mới phát yêu cầu mới, tránh nhân đôi vật khi chuyển lượt. Mỗi lệnh vị trí tăng `MotionSeq`; chỉ nhận hoàn thành khi `MotionDoneSeq = MotionSeq` và `AxisAtTarget`. Cầu nối không được tự suy diễn hai tín hiệu này từ lệnh đặt. Cảm biến chiếm ô phải là quan sát của mô hình, không suy ra từ `TargetSlot`. Sau khi tắt hút, FB giữ `ReleasePending` cho đến khi cảm biến ô xác nhận; nếu không có xác nhận, Reset cần `ManualRecoveryComplete`.
 
 ## Điều kiện còn thiếu để chạy cùng MuJoCo
 

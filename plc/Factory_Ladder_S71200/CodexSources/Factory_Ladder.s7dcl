@@ -1,7 +1,7 @@
 {
  S7_Optimized := "TRUE";
  S7_PreferredLanguage := "LAD";
- S7_Version := "0.2"
+ S7_Version := "0.3"
 }
 FUNCTION_BLOCK "Factory_Ladder"
  VAR_INPUT
@@ -61,6 +61,8 @@ FUNCTION_BLOCK "Factory_Ladder"
   TimerState : Int := -1;
   Running : Bool;
   ProductHeld : Bool;
+  ReleasePending : Bool;
+  EmitterArmed : Bool;
   PrevStart : Bool;
   PrevReset : Bool;
   PrevHeartbeat : Bool;
@@ -113,7 +115,7 @@ FUNCTION_BLOCK "Factory_Ladder"
   #NextState := #State;
   IF #StopPB THEN
    #Running := FALSE;
-   IF #ProductHeld THEN
+   IF #ProductHeld OR #ReleasePending THEN
     #FaultCode := 10; #NextState := 900;
    ELSE
     #NextState := 0;
@@ -131,11 +133,14 @@ FUNCTION_BLOCK "Factory_Ladder"
   ELSE
    CASE #State OF
     0:
-     IF #StartRise AND #Permit AND #TrayReady AND #PusherHome AND #AnyEmpty THEN
+      IF #TrayReady AND NOT #AnyEmpty THEN
+       #NextState := 150;
+      ELSIF #StartRise AND #Permit AND #TrayReady AND #PusherHome AND #AnyEmpty THEN
       #Running := TRUE; #FaultCode := 0; #NextState := 10;
      END_IF;
-    10: // one request, held until bridge acknowledges
-     IF #EmitAck THEN #NextState := 15;
+    10: // wait for the old acknowledgement to clear before requesting one item
+     IF NOT #EmitAck THEN #EmitterArmed := TRUE; END_IF;
+     IF #EmitterArmed AND #EmitAck THEN #NextState := 15;
      ELSIF #PhaseTimer.ET >= T#3s THEN #FaultCode := 11; #NextState := 900; END_IF;
     15:
      IF #EntryDetected THEN #NextState := 20;
@@ -180,7 +185,8 @@ FUNCTION_BLOCK "Factory_Ladder"
      IF #MotionDone THEN #NextState := 120;
      ELSIF #PhaseTimer.ET >= T#5s THEN #FaultCode := 23; #NextState := 900; END_IF;
     120:
-     IF #SelectedOccupied THEN #ProductHeld := FALSE; #NextState := 130;
+     IF #SelectedOccupied THEN
+      #ReleasePending := FALSE; #NextState := 130;
      ELSIF #PhaseTimer.ET >= T#4s THEN #FaultCode := 24; #NextState := 900; END_IF;
     130:
      IF #MotionDone THEN #NextState := 140;
@@ -190,11 +196,15 @@ FUNCTION_BLOCK "Factory_Ladder"
       IF #AnyEmpty THEN #NextState := 10; ELSE #NextState := 150; END_IF;
      ELSIF #PhaseTimer.ET >= T#10s THEN #FaultCode := 26; #NextState := 900; END_IF;
     150:
-     IF #Running AND #TrayReady AND #AllEmpty AND #Permit THEN #NextState := 10; END_IF;
+     IF #TrayReady AND #AllEmpty AND #Permit THEN
+      IF #Running THEN #NextState := 10; ELSE #NextState := 0; END_IF;
+     END_IF;
     900:
      IF #ResetRise AND #Permit AND #PusherHome
-        AND (NOT #ProductHeld OR #ManualRecoveryComplete) THEN
-      #ProductHeld := FALSE; #Running := FALSE; #TargetSlotMemory := 0;
+        AND ((NOT #ProductHeld AND NOT #ReleasePending)
+             OR #ManualRecoveryComplete) THEN
+      #ProductHeld := FALSE; #ReleasePending := FALSE;
+      #Running := FALSE; #EmitterArmed := FALSE; #TargetSlotMemory := 0;
       #FaultCode := 0; #NextState := 0;
      END_IF;
     ELSE #FaultCode := 99; #NextState := 900;
@@ -202,7 +212,11 @@ FUNCTION_BLOCK "Factory_Ladder"
   END_IF;
   IF #NextState <> #State THEN
    #State := #NextState;
-   IF #State = 120 THEN #ProductHeld := FALSE; END_IF;
+   IF #State = 10 THEN #EmitterArmed := FALSE; END_IF;
+   IF #State = 120 THEN
+    #ProductHeld := FALSE;
+    #ReleasePending := TRUE;
+   END_IF;
    IF #State = 60 THEN
     #TargetX := #PickupX; #TargetY := #PickupY; #TargetZ := #SafeZ;
    ELSIF #State = 70 THEN #TargetZ := #PickupZ;
@@ -224,7 +238,7 @@ FUNCTION_BLOCK "Factory_Ladder"
   END_IF;
   #StepNo := #State;
   #TargetSlot := #TargetSlotMemory;
-  #CmdEmit := #State = 10 AND #Running AND #Permit;
+  #CmdEmit := #State = 10 AND #EmitterArmed AND #Running AND #Permit;
   #CmdMain := (#State = 15 OR #State = 20) AND #Running AND #Permit;
   #CmdLong := #State = 50 AND #Running AND #Permit;
   #CmdPusher := #State = 30 AND #Running AND #Permit;

@@ -1,11 +1,13 @@
 ﻿{
     S7_Optimized := "TRUE";
     S7_PreferredLanguage := "LAD";
-    S7_Version := "0.1"
+    S7_Version := "0.2"
 }
 ORGANIZATION_BLOCK "Main"
-    { S7_Language := "SCL" }
+    { S7_Language := "LAD" }
     NETWORK
-        "DB_Factory_Ladder"();
+        RUNG wire#powerrail
+            "DB_Factory_Ladder"()
+        END_RUNG
     END_NETWORK
 END_ORGANIZATION_BLOCK
